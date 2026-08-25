@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100" width="440" height="100" fill="none">
+  <!-- Waterfalls Symbol: 3 Cascade Ribbons -->
+  <g transform="translate(10, 6) scale(0.22)">
+    <!-- Ribbon 1 (Left): Dark Charcoal Brown -->
+    <path
+      d="M 140 55 L 174 25 L 174 130 C 174 175, 190 215, 188 265 C 186 315, 158 355, 116 385 C 130 360, 152 325, 155 275 C 158 225, 143 175, 140 130 Z"
+      fill="#3D3332"
+    />
+    <!-- Ribbon 2 (Middle): Medium Taupe -->
+    <path
+      d="M 205 55 L 239 25 L 239 130 C 239 175, 255 215, 253 265 C 251 315, 223 355, 181 385 C 195 360, 217 325, 220 275 C 223 225, 208 175, 205 130 Z"
+      fill="#79615F"
+    />
+    <!-- Ribbon 3 (Right): Soft Light Taupe -->
+    <path
+      d="M 270 55 L 304 25 L 304 130 C 304 175, 320 215, 318 265 C 316 315, 288 355, 246 385 C 260 360, 282 325, 285 275 C 288 225, 273 175, 270 130 Z"
+      fill="#B5A5A4"
+    />
+  </g>
+  
+  <!-- Text: WATERFALLS -->
+  <text x="96" y="52" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="34" fill="#1E1E1E" letter-spacing="1px">
+    WATERFALLS
+  </text>
+  
+  <!-- Subtitle: — HOTEL • LUSAKA — -->
+  <line x1="98" y1="72" x2="135" y2="72" stroke="#EE2B47" stroke-width="2" stroke-linecap="round" />
+  <text x="144" y="76" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="700" font-size="12" fill="#EE2B47" letter-spacing="3.5px">
+    HOTEL • LUSAKA
+  </text>
+  <line x1="288" y1="72" x2="325" y2="72" stroke="#EE2B47" stroke-width="2" stroke-linecap="round" />
+</svg>

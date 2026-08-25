@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Lodge Zambia | Premier Executive Accommodation in Foxdale, Lusaka</title>
+  <meta name="description" content="A Lodge Zambia offers executive accommodation in Foxdale, Lusaka. Private suites with 24/7 solar power, high-speed Wi-Fi, air conditioning, and serene gardens. Rate: K749 per night.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#EE2B47',
+              dark: '#1E1E1E',
+              subtle: '#64748B',
+              bg: '#0F0F11'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- React 18 & ReactDOM CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel Standalone for JSX compilation in browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar & Aesthetics */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#0F0F11] text-[#1E1E1E] antialiased selection:bg-[#EE2B47] selection:text-white font-sans">
+  
+  <div id="root"></div>
+
+  <!-- Main Standalone Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // --- IMAGES & DATA ASSETS ---
+    const HERO_VIDEO = "https://res.cloudinary.com/ewsuif8l/video/upload/v1785460292/InShot_20260729_105924089_ihczsb.mp4";
+
+    const ROOMS_DATA = [
+      {
+        id: 'exec-main',
+        title: 'Luxury Suite',
+        subtitle: 'Expansive private living lounge & super king bedroom',
+        price: 'K749',
+        image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785460292/InShot_20260729_143030202_idjh84.jpg',
+        badge: 'Accommodation',
+        specs: '75 m² • 2-3 Guests • Super King Bed'
+      },
+      {
+        id: 'signature',
+        title: 'Garden View Room',
+        subtitle: 'Tailored for quiet rest, focus & executive comfort',
+        price: 'K749',
+        image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785464032/watermark-removed-1785463420352_x0mdq3.png',
+        badge: 'Accommodation',
+        specs: '50 m² • 2 Guests • Custom King Bed'
+      },
+      {
+        id: 'deluxe',
+        title: 'King Suite',
+        subtitle: 'Modern comfort with high-end furnishings & hot shower',
+        price: 'K749',
+        image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785461975/file_000000000aec820aba6c75774c2985a9_cssoap.png',
+        badge: 'Accommodation',
+        specs: '42 m² • 2 Guests • King Size Bed'
+      },
+      {
+        id: 'lounge',
+        title: 'Living Lounge',
+        subtitle: 'Separate sofa area for relaxation and hosting',
+        price: 'K749',
+        image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785460100/file_0000000013ec81f498452113d200c041_em7jth.png',
+        badge: 'Accommodation',
+        specs: 'Living Room Space'
+      },
+      {
+        id: 'workspace',
+        title: 'Executive Workspace Room',
+        subtitle: 'Handcrafted wooden desk & quiet workspace',
+        price: 'K749',
+        image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785464018/watermark-removed-1785463264026_ooswvx.png',
+        badge: 'Accommodation',
+        specs: 'Handcrafted Accents'
+      },
+      {
+        id: 'bedroom',
+        title: 'Private Bedroom Suite',
+        subtitle: 'Air conditioning, TV, mini-fridge & daily housekeeping',
+        price: 'K749',
+        image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785462100/file_00000000c0ac820a84944ded99cc62d4_wtdgqa.png',
+        badge: 'Accommodation',
+        specs: 'Air-Conditioned Comfort'
+      }
+    ];
+
+    const GALLERY_IMAGES = [
+      { id: 1, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653175/Professional_photo_editing_real___202608020729_qprijf.jpg', title: 'Sanctuary Exterior & Courtyard', caption: 'Quiet residential grounds in Foxdale, Lusaka', category: 'Architecture' },
+      { id: 2, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653152/Professional_photo_editing_real___202608020734_mjbg9s.jpg', title: 'Executive Living Space', caption: 'Modern furnishings & plush lounging comfort', category: 'Interiors' },
+      { id: 3, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653121/Professional_photo_editing_real___202608020738_fktes9.jpg', title: 'Restful Bedroom Retreat', caption: 'Custom king bedding and high thread-count linens', category: 'Suites' },
+      { id: 4, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652878/Professional_photo_editing_real___202608020811_xxmnzd.jpg', title: 'Refined Work & Living Desk', caption: 'Ergonomic workspace for corporate guests', category: 'Workspace' },
+      { id: 5, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652970/Professional_photo_editing_real___202608020803_ghvwlb.jpg', title: 'Private In-Suite Kitchenette', caption: 'Self-catering amenities and dining conveniences', category: 'Amenities' },
+      { id: 6, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652935/Professional_photo_editing_real___202608020806_ekgugc.jpg', title: 'Rainfall Shower & Bathroom', caption: 'Sparkling clean en-suite with instant hot water', category: 'En-Suite' },
+      { id: 7, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652838/Professional_photo_editing_real___202608020814_kvqtfv.jpg', title: 'Garden Veranda & Outdoor Seating', caption: 'Shaded lounge area for morning coffee & relaxation', category: 'Outdoors' },
+      { id: 8, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652801/Professional_photo_editing_real___202608020817_vlqe9c.jpg', title: 'Evening Ambiance & Dusk Illumination', caption: 'Warm ambient lighting and secure perimeter', category: 'Atmosphere' },
+      { id: 9, url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652773/Professional_photo_editing_real___202608020817_1_qx8znv.jpg', title: 'Hospitality Reception & Lounge', caption: 'Welcoming front desk & concierge assistance', category: 'Lobby' }
+    ];
+
+    const FACILITIES_IMAGES = [
+      { id: 1, title: '24/7 Solar Back-up Power & Security', subtitle: 'Zero load-shedding interruption, electric fencing & guarded entry 24/7', badge: 'Uninterrupted Comfort', image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652996/Professional_photo_editing_real___202608020800_jyu1p6.jpg' },
+      { id: 2, title: 'Private In-Suite Kitchen & Dining', subtitle: 'Fully equipped with microwave, fridge, kettle, cookware & utensils', badge: 'Self-Catering Suite', image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653051/Professional_photo_editing_real___202608020757_pbk2dc.jpg' },
+      { id: 3, title: 'High-Speed Fiber Wi-Fi & Workspaces', subtitle: 'Uncapped fast internet, dedicated desks, air conditioning & daily housekeeping', badge: 'Executive Productivity', image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652904/Professional_photo_editing_real___202608020808_zc7g2m.jpg' }
+    ];
+
+    const LOCATION_IMAGES = [
+      { id: 1, title: 'Peaceful Elevated Enclave', subtitle: 'Quiet residential streets with direct paved access to Zambezi Road and Great East Road.', badge: 'Foxdale Neighborhood', image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653076/Professional_photo_editing_real___202608020749_osbqji.jpg' },
+      { id: 2, title: 'Seamless Airport Transfers', subtitle: 'Conveniently situated 25 minutes from Kenneth Kaunda International Airport (LUN).', badge: '25 Min to Airport', image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652740/Professional_photo_editing_real___202608020819_izh66r.jpg' },
+      { id: 3, title: 'Walkable Amenities District', subtitle: 'Supermarket, artisan cafes, pharmacies, and ATMs right around the corner.', badge: '3 Min Walk to Mall', image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653100/Professional_photo_editing_real___202608020745_yev4pl.jpg' }
+    ];
+
+    const FAQS = [
+      { q: 'What is the nightly rate?', a: 'Our rate is K749 per night for full executive accommodation with all amenities included.' },
+      { q: 'Do you experience power outages (load shedding)?', a: 'No. A Lodge Zambia is powered 24/7 by a high-capacity solar backup power system that powers air conditioning, Wi-Fi, lights, and hot water uninterrupted.' },
+      { q: 'Where are you located?', a: 'We are situated in Foxdale, Lusaka, just off Zambezi Road and 3 minutes from Foxdale Court Shopping Mall.' },
+      { q: 'What payment methods do you accept?', a: 'We accept Zambian Kwacha (ZMW), Visa / Mastercard, Mobile Money (Airtel & MTN), and direct bank transfers.' }
+    ];
+
+    // --- MAIN APP COMPONENT ---
+    function App() {
+      const [lang, setLang] = useState('en');
+      const [showBookingModal, setShowBookingModal] = useState(false);
+      const [showFacilitiesModal, setShowFacilitiesModal] = useState(false);
+      const [showVideoModal, setShowVideoModal] = useState(false);
+      const [selectedGalleryIdx, setSelectedGalleryIdx] = useState(null);
+      const [selectedRoom, setSelectedRoom] = useState(null);
+
+      // Booking Form State
+      const [bookingStep, setBookingStep] = useState(1);
+      const [checkIn, setCheckIn] = useState('');
+      const [checkOut, setCheckOut] = useState('');
+      const [guests, setGuests] = useState(2);
+      const [guestName, setGuestName] = useState('');
+      const [guestPhone, setGuestPhone] = useState('');
+      const [guestEmail, setGuestEmail] = useState('');
+      const [notes, setNotes] = useState('');
+      const [isConfirmed, setIsConfirmed] = useState(false);
+
+      useEffect(() => {
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      });
+
+      const handleOpenBooking = () => {
+        setBookingStep(1);
+        setIsConfirmed(false);
+        setShowBookingModal(true);
+      };
+
+      const handleConfirmBooking = (e) => {
+        e.preventDefault();
+        setIsConfirmed(true);
+      };
+
+      const handleWhatsAppRedirect = () => {
+        const text = encodeURIComponent(`Hello A Lodge Zambia! I would like to reserve accommodation.\nCheck-in: ${checkIn || 'TBD'}\nCheck-out: ${checkOut || 'TBD'}\nGuests: ${guests}\nName: ${guestName || 'Guest'}`);
+        window.open(`https://wa.me/260971234567?text=${text}`, '_blank');
+      };
+
+      return (
+        <div className="min-h-screen bg-[#0F0F11] text-white flex flex-col font-sans">
+          
+          <!-- TOP ANNOUNCEMENT BAR -->
+          <div className="bg-[#18181B] border-b border-white/10 text-xs py-2 px-4 text-center text-gray-300 flex items-center justify-center space-x-3">
+            <span className="bg-[#EE2B47] text-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full">Official Lodge</span>
+            <span className="font-medium">Direct Reservations: K749 / Night • 24/7 Solar Back-Up Power • Foxdale, Lusaka</span>
+            <button 
+              onClick={() => setLang(lang === 'en' ? 'ny' : 'en')}
+              className="ml-4 font-bold text-white underline hover:text-[#EE2B47] transition-colors cursor-pointer"
+            >
+              {lang === 'en' ? 'Chinyanja' : 'English'}
+            </button>
+          </div>
+
+          <!-- HEADER NAVIGATION -->
+          <header className="sticky top-0 z-40 bg-[#0F0F11]/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-9 h-9 rounded-xl bg-[#EE2B47] flex items-center justify-center text-white font-black text-xl shadow-lg shadow-[#EE2B47]/30">
+                A
+              </div>
+              <div>
+                <h1 className="font-black text-lg sm:text-xl tracking-tight text-white leading-none">A LODGE ZAMBIA</h1>
+                <p className="text-[10px] text-gray-400 font-semibold tracking-wider uppercase mt-0.5">Foxdale, Lusaka</p>
+              </div>
+            </div>
+
+            <nav className="hidden md:flex items-center space-x-6 text-xs font-bold text-gray-300">
+              <a href="#room-selector" className="hover:text-white transition-colors">Accommodation</a>
+              <a href="#about-gallery" className="hover:text-white transition-colors">Gallery</a>
+              <a href="#facilities-section" className="hover:text-white transition-colors">Facilities</a>
+              <a href="#getting-here" className="hover:text-white transition-colors">Location</a>
+              <a href="#faq-section" className="hover:text-white transition-colors">FAQ</a>
+            </nav>
+
+            <div className="flex items-center space-x-3">
+              <button 
+                onClick={handleOpenBooking}
+                className="bg-[#EE2B47] hover:bg-[#d4223d] text-white font-extrabold text-xs px-5 py-2.5 rounded-full transition-all shadow-lg shadow-[#EE2B47]/20 border border-white/20 cursor-pointer"
+              >
+                Book Now (K749)
+              </button>
+            </div>
+          </header>
+
+          <!-- HERO SECTION WITH VIDEO BACKGROUND -->
+          <section className="relative w-full h-[85vh] sm:h-[90vh] min-h-[580px] overflow-hidden flex items-center justify-center">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover scale-105"
+              src={HERO_VIDEO}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F11] via-black/45 to-black/60" />
+
+            <div className="relative z-10 text-center max-w-4xl px-4 space-y-5">
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 text-xs font-extrabold text-white uppercase tracking-widest shadow-xl">
+                <i data-lucide="map-pin" className="w-3.5 h-3.5 text-[#EE2B47]"></i>
+                <span>Foxdale, Lusaka • Premier Executive Sanctuary</span>
+              </div>
+
+              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight uppercase">
+                A LODGE ZAMBIA
+              </h2>
+
+              <p className="text-base sm:text-xl text-gray-200 font-medium max-w-2xl mx-auto drop-shadow-md">
+                {lang === 'ny' ? 'Malo Yanu Achinsinsi ku Foxdale, Lusaka' : 'Your Executive Sanctuary in Foxdale, Lusaka'}
+              </p>
+
+              <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button
+                  onClick={handleOpenBooking}
+                  className="bg-[#EE2B47] hover:bg-[#d4223d] text-white px-8 py-4 rounded-full font-black text-sm sm:text-base shadow-2xl transition-all cursor-pointer border border-white/30 flex items-center space-x-2"
+                >
+                  <span>{lang === 'ny' ? 'Sunga Chochitika Yanuyanu (K749 pa usiku)' : 'Reserve Your Stay (K749 per night)'}</span>
+                </button>
+
+                <button
+                  onClick={() => setShowVideoModal(true)}
+                  className="bg-white/15 hover:bg-white/25 text-white backdrop-blur-md px-6 py-4 rounded-full font-bold text-xs sm:text-sm border border-white/30 transition-all cursor-pointer flex items-center space-x-2"
+                >
+                  <i data-lucide="play" className="w-4 h-4 text-white fill-white"></i>
+                  <span>Watch Video Tour</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sticky Bottom Rate Bar -->
+            <div className="absolute bottom-4 left-4 right-4 max-w-7xl mx-auto z-20 flex justify-center">
+              <div className="bg-white/95 backdrop-blur-md text-[#1E1E1E] px-6 py-2.5 rounded-full shadow-2xl border border-gray-200 flex items-center space-x-4 text-xs font-bold">
+                <span className="uppercase text-gray-500 tracking-wider">Accommodation Rate:</span>
+                <span className="text-base font-black text-[#EE2B47]">K749</span>
+                <span className="text-gray-600 font-normal">/ night</span>
+                <span className="hidden sm:inline text-gray-300">•</span>
+                <span className="hidden sm:inline text-gray-600 font-medium">24/7 Solar Power Included</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ROOMS & ACCOMMODATION SECTION -->
+          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-12" id="room-selector">
+            <div className="bg-white text-[#1E1E1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 space-y-8">
+              
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#1E1E1E] uppercase tracking-widest bg-[#F8FAFC] px-3.5 py-1.5 rounded-full border border-gray-200">
+                    <i data-lucide="bed" className="w-4 h-4 text-[#EE2B47]"></i>
+                    <span>Accommodation</span>
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1E1E] tracking-tight">
+                    Rooms & Accommodation
+                  </h2>
+                  <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
+                    Noir editorial gallery featuring our rooms in Foxdale, Lusaka — K749 per night.
+                  </p>
+                </div>
+
+                <div className="shrink-0 bg-[#18181B] text-white px-5 py-2.5 rounded-full shadow-md flex items-center space-x-2 border border-gray-800">
+                  <span className="text-xs uppercase font-extrabold tracking-widest text-gray-300">Rate:</span>
+                  <span className="text-base sm:text-lg font-black text-white">K749</span>
+                  <span className="text-xs font-normal text-gray-300">/ night</span>
+                </div>
+              </div>
+
+              <!-- Rooms Grid -->
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {ROOMS_DATA.map((room) => (
+                  <div 
+                    key={room.id} 
+                    onClick={() => setSelectedRoom(room)}
+                    className="bg-[#FAFAFA] rounded-2xl overflow-hidden border border-gray-200/90 shadow-sm hover:shadow-xl transition-all cursor-pointer group flex flex-col justify-between"
+                  >
+                    <div className="relative h-60 overflow-hidden">
+                      <img
+                        src={room.image}
+                        alt={room.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      
+                      <span className="absolute top-3.5 left-3.5 bg-white/95 text-[#18181B] text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow-xs">
+                        {room.badge}
+                      </span>
+
+                      <span className="absolute bottom-3.5 right-3.5 bg-[#EE2B47] text-white text-xs font-black px-3 py-1 rounded-full shadow-md">
+                        {room.price} / night
+                      </span>
+                    </div>
+
+                    <div className="p-5 space-y-2">
+                      <h3 className="font-extrabold text-lg text-[#1E1E1E] group-hover:text-[#EE2B47] transition-colors">
+                        {room.title}
+                      </h3>
+                      <p className="text-xs text-[#64748B] font-medium leading-relaxed">
+                        {room.subtitle}
+                      </p>
+                      <div className="pt-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center space-x-2">
+                        <span>{room.specs}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <!-- ABOUT & PROPERTY GALLERY SECTION -->
+          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-12" id="about-gallery">
+            <div className="bg-white text-[#1E1E1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 space-y-8">
+              
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#1E1E1E] uppercase tracking-widest bg-[#F8FAFC] px-3.5 py-1.5 rounded-full border border-gray-200">
+                    <i data-lucide="camera" className="w-4 h-4 text-[#EE2B47]"></i>
+                    <span>Property Gallery</span>
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1E1E] tracking-tight">
+                    About & Property Gallery
+                  </h2>
+                  <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
+                    Explore the quiet elegance, executive interiors, and serene surroundings of A Lodge Zambia in Foxdale, Lusaka.
+                  </p>
+                </div>
+
+                <div className="shrink-0 flex items-center space-x-2 text-xs text-[#64748B] font-bold">
+                  <span>9 Editorial Views</span>
+                </div>
+              </div>
+
+              <!-- Gallery Grid -->
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {GALLERY_IMAGES.map((img, idx) => (
+                  <div
+                    key={img.id}
+                    onClick={() => setSelectedGalleryIdx(idx)}
+                    className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-gray-200/90 shadow-sm hover:shadow-xl transition-all cursor-pointer bg-[#FAFAFA]"
+                  >
+                    <img
+                      src={img.url}
+                      alt={img.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                    <div className="absolute top-3.5 left-3.5">
+                      <span className="bg-white/95 text-[#18181B] text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow-xs">
+                        {img.category}
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                      <h3 className="font-extrabold text-base text-white group-hover:text-amber-200 transition-colors">
+                        {img.title}
+                      </h3>
+                      <p className="text-xs text-gray-200 mt-0.5 line-clamp-1">
+                        {img.caption}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <!-- FACILITIES & AMENITIES SECTION -->
+          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-12" id="facilities-section">
+            <div className="bg-white text-[#1E1E1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 space-y-8">
+              
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#1E1E1E] uppercase tracking-widest bg-[#F8FAFC] px-3.5 py-1.5 rounded-full border border-gray-200">
+                    <i data-lucide="sparkles" className="w-4 h-4 text-[#EE2B47]"></i>
+                    <span>World-Class Amenities</span>
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1E1E] tracking-tight">
+                    Facilities & Amenities
+                  </h2>
+                  <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
+                    Designed to ensure uninterrupted peace of mind, self-catering independence, and executive comfort throughout your stay.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setShowFacilitiesModal(true)}
+                  className="bg-[#18181B] hover:bg-black text-white font-extrabold text-xs px-5 py-3 rounded-full transition-all shadow-md shrink-0 cursor-pointer"
+                >
+                  View All Facilities
+                </button>
+              </div>
+
+              <!-- Facilities Grid -->
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {FACILITIES_IMAGES.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-[#FAFAFA] rounded-2xl overflow-hidden border border-gray-200/90 shadow-sm hover:border-[#1E1E1E] transition-all flex flex-col justify-between group"
+                  >
+                    <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                      
+                      <span className="absolute top-4 left-4 bg-white/95 text-[#18181B] text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-sm">
+                        {item.badge}
+                      </span>
+
+                      <div className="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 className="font-extrabold text-base sm:text-lg text-white group-hover:text-amber-200 transition-colors">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="p-5">
+                      <p className="text-xs sm:text-sm text-[#64748B] font-medium leading-relaxed">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <!-- LOCATION & GETTING HERE SECTION -->
+          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-12" id="getting-here">
+            <div className="bg-white text-[#1E1E1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 space-y-8">
+              
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#1E1E1E] uppercase tracking-widest bg-[#F8FAFC] px-3.5 py-1.5 rounded-full border border-gray-200">
+                    <i data-lucide="compass" className="w-4 h-4 text-[#EE2B47]"></i>
+                    <span>Location & Getting Here</span>
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1E1E] tracking-tight">
+                    Foxdale, Lusaka Neighborhood
+                  </h2>
+                  <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
+                    Situated in Lusaka's serene Foxdale district, 25 minutes from KK International Airport and 3 minutes from Foxdale Court Mall.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Location Images -->
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {LOCATION_IMAGES.map((loc) => (
+                  <div key={loc.id} className="bg-[#FAFAFA] rounded-2xl overflow-hidden border border-gray-200/90 shadow-sm flex flex-col justify-between group">
+                    <div className="relative h-48 sm:h-56 overflow-hidden">
+                      <img src={loc.image} alt={loc.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <span className="absolute bottom-3 left-3 bg-white/95 text-[#1E1E1E] text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">
+                        {loc.badge}
+                      </span>
+                    </div>
+                    <div className="p-4 space-y-1">
+                      <h4 className="font-bold text-sm text-[#1E1E1E]">{loc.title}</h4>
+                      <p className="text-xs text-[#64748B]">{loc.subtitle}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Map Embed -->
+              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm h-72 sm:h-80">
+                <iframe
+                  title="A Lodge Zambia Location Map"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3846.123!2d28.318!3d-15.378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDIyJzQwLjgiUyAyOMKwMTknMDU.0Ik!5e0!3m2!1sen!2szm!4v1620000000000!5m2!1sen!2szm"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ SECTION -->
+          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-12" id="faq-section">
+            <div className="bg-white text-[#1E1E1E] rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 space-y-6">
+              <h2 className="text-3xl font-black text-[#1E1E1E]">Frequently Asked Questions</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {FAQS.map((faq, i) => (
+                  <div key={i} className="bg-[#FAFAFA] p-5 rounded-2xl border border-gray-200/80 space-y-2">
+                    <h3 className="font-bold text-base text-[#1E1E1E]">{faq.q}</h3>
+                    <p className="text-xs text-[#64748B] leading-relaxed">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer className="mt-auto bg-[#18181B] border-t border-white/10 text-gray-400 py-10 px-4 sm:px-8 text-xs text-center space-y-4">
+            <div className="flex justify-center space-x-3 items-center">
+              <div className="w-7 h-7 rounded-lg bg-[#EE2B47] text-white font-black flex items-center justify-center">A</div>
+              <span className="text-white font-black text-base">A LODGE ZAMBIA</span>
+            </div>
+            <p className="max-w-md mx-auto">Foxdale, Lusaka, Zambia • Rate: K749 / Night • 24/7 Solar Back-Up Power</p>
+            <p className="text-gray-500">© 2026 A Lodge Zambia. All Rights Reserved.</p>
+          </footer>
+
+          <!-- BOOKING MODAL -->
+          {showBookingModal && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="bg-white text-[#1E1E1E] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 relative shadow-2xl border border-gray-200">
+                <button 
+                  onClick={() => setShowBookingModal(false)}
+                  className="absolute top-4 right-4 text-gray-400 hover:text-black font-black text-xl"
+                >
+                  ✕
+                </button>
+
+                {!isConfirmed ? (
+                  <form onSubmit={handleConfirmBooking} className="space-y-4">
+                    <div className="space-y-1">
+                      <span className="text-xs font-bold text-[#EE2B47] uppercase">Direct Reservation</span>
+                      <h3 className="text-xl font-black">Reserve Accommodation</h3>
+                      <p className="text-xs text-gray-500">Fixed rate: <span className="font-bold text-black">K749 / night</span></p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-xs font-bold text-gray-700 block mb-1">Check-in</label>
+                        <input type="date" required value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="w-full text-xs p-2.5 rounded-xl border border-gray-300" />
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold text-gray-700 block mb-1">Check-out</label>
+                        <input type="date" required value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="w-full text-xs p-2.5 rounded-xl border border-gray-300" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-gray-700 block mb-1">Guests</label>
+                      <select value={guests} onChange={(e) => setGuests(e.target.value)} className="w-full text-xs p-2.5 rounded-xl border border-gray-300">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-gray-700 block mb-1">Full Name</label>
+                      <input type="text" required placeholder="e.g. John Banda" value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full text-xs p-2.5 rounded-xl border border-gray-300" />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-gray-700 block mb-1">Phone / WhatsApp Number</label>
+                      <input type="tel" required placeholder="+260 97 ..." value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full text-xs p-2.5 rounded-xl border border-gray-300" />
+                    </div>
+
+                    <button type="submit" className="w-full bg-[#EE2B47] text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg hover:bg-[#d4223d] transition-all cursor-pointer">
+                      Confirm Reservation Details
+                    </button>
+                  </form>
+                ) : (
+                  <div className="text-center space-y-4 py-4">
+                    <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center font-black text-2xl">✓</div>
+                    <h3 className="text-xl font-black">Reservation Ready!</h3>
+                    <p className="text-xs text-gray-600">Your reservation details have been calculated at <span className="font-bold text-black">K749 / night</span>.</p>
+
+                    <div className="space-y-2 pt-2">
+                      <button onClick={handleWhatsAppRedirect} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl text-xs flex items-center justify-center space-x-2">
+                        <span>Send Booking to WhatsApp Concierge</span>
+                      </button>
+
+                      <button onClick={() => setShowBookingModal(false)} className="w-full bg-gray-100 text-gray-700 font-bold py-2.5 rounded-xl text-xs">
+                        Close Window
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          <!-- GALLERY LIGHTBOX -->
+          {selectedGalleryIdx !== null && (
+            <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setSelectedGalleryIdx(null)}>
+              <div className="relative max-w-4xl w-full text-center space-y-4" onClick={(e) => e.stopPropagation()}>
+                <button onClick={() => setSelectedGalleryIdx(null)} className="absolute -top-10 right-0 text-white font-black text-2xl">✕</button>
+                <img src={GALLERY_IMAGES[selectedGalleryIdx].url} alt={GALLERY_IMAGES[selectedGalleryIdx].title} className="max-h-[75vh] w-auto mx-auto rounded-2xl border border-white/20 shadow-2xl" />
+                <div className="text-white space-y-1">
+                  <h3 className="text-lg font-bold">{GALLERY_IMAGES[selectedGalleryIdx].title}</h3>
+                  <p className="text-xs text-gray-400">{GALLERY_IMAGES[selectedGalleryIdx].caption}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <!-- VIDEO MODAL -->
+          {showVideoModal && (
+            <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowVideoModal(false)}>
+              <div className="relative max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl bg-black" onClick={(e) => e.stopPropagation()}>
+                <button onClick={() => setShowVideoModal(false)} className="absolute top-4 right-4 z-10 bg-black/50 text-white p-2 rounded-full font-bold">✕</button>
+                <video src={HERO_VIDEO} controls autoPlay className="w-full h-auto max-h-[80vh]" />
+              </div>
+            </div>
+          )}
+
+          <!-- ALL FACILITIES MODAL -->
+          {showFacilitiesModal && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowFacilitiesModal(false)}>
+              <div className="bg-white text-[#1E1E1E] rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 relative max-h-[85vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                <button onClick={() => setShowFacilitiesModal(false)} className="absolute top-4 right-4 text-gray-400 font-black text-xl">✕</button>
+                <h3 className="text-2xl font-black">Full Facilities & Amenities Checklist</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ 24/7 Solar Back-Up Power</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ High-Speed Uncapped Fiber Wi-Fi</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ Air Conditioning & TV</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ Self-Catering Kitchenette & Fridge</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ Private En-Suite Hot Shower</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ Electric Gate & 24/7 Security</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ Daily Housekeeping Service</div>
+                  <div className="p-3 bg-gray-50 rounded-xl font-bold">✓ Shaded On-Site Parking</div>
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

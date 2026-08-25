@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.resource.data.authorName is string
+                    && request.resource.data.comment is string;
+      allow update, delete: if false;
+    }
+  }
+}

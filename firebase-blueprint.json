@@ -1,0 +1,19 @@
+{
+  "entities": {
+    "reviews": {
+      "title": "reviews",
+      "description": "Guest reviews for A Lodge Zambia",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string" },
+        "authorLocation": { "type": "string" },
+        "rating": { "type": "number" },
+        "date": { "type": "string" },
+        "comment": { "type": "string" },
+        "roomStayed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "rating", "comment"]
+    }
+  }
+}
