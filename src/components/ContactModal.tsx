@@ -15,7 +15,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   if (!isOpen) return null;
 
   const handleCopyAccount = () => {
-    navigator.clipboard.writeText(BANK_DETAILS.accountNumber);
+    navigator.clipboard?.writeText(BANK_DETAILS.accountNumber).catch(() => {});
     setCopiedAccount(true);
     setTimeout(() => setCopiedAccount(false), 2500);
   };
@@ -24,9 +24,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     e.preventDefault();
     setSubmitted(true);
     
-    const subject = encodeURIComponent(`Mass View Lodge Inquiry from ${formData.name}`);
+    // Open mail client addressed to concierge email
+    const subject = encodeURIComponent(`Lodge Inquiry from ${formData.name}`);
     const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nMessage: ${formData.message}`);
-    window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+    window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
 
     setTimeout(() => {
       setSubmitted(false);
@@ -43,10 +44,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         <div className="p-5 sm:p-6 bg-[#1E1E1E] text-white flex items-center justify-between border-b border-gray-200">
           <div>
             <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Get In Touch</span>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">Contact Mass View Lodge</h2>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">Contact A Lodge Zambia</h2>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close contact modal"
             className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-full transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -56,10 +58,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         {/* Content */}
         <div className="p-4 sm:p-6 lg:p-8 overflow-y-auto space-y-6 bg-white">
           {/* Direct channels */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <a
               href={`tel:${LODGE_PHONE.replace(/\s+/g, '')}`}
-              className="p-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] hover:bg-white flex flex-col items-center justify-center text-center transition-all group shadow-sm hover:shadow-md"
+              className="p-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] hover:bg-white flex flex-col items-center justify-center text-center transition-all group shadow-sm hover:shadow-md overflow-hidden"
             >
               <Phone className="w-4 h-4 text-[#EE2B47] mb-1" />
               <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]">{LODGE_PHONE}</span>
@@ -70,7 +72,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] hover:bg-white flex flex-col items-center justify-center text-center transition-all group shadow-sm hover:shadow-md"
+              className="p-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] hover:bg-white flex flex-col items-center justify-center text-center transition-all group shadow-sm hover:shadow-md overflow-hidden"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366] mb-1" />
               <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]">{WHATSAPP_PHONE}</span>
@@ -79,11 +81,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
             <a
               href={`mailto:${ADMIN_EMAIL}`}
-              className="p-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] hover:bg-white flex flex-col items-center justify-center text-center transition-all group shadow-sm hover:shadow-md"
+              className="p-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] hover:bg-white flex flex-col items-center justify-center text-center transition-all group shadow-sm hover:shadow-md overflow-hidden"
             >
               <Mail className="w-4 h-4 text-[#EE2B47] mb-1" />
-              <span className="text-[11px] sm:text-xs font-bold text-[#1E1E1E] truncate max-w-[120px]" title={ADMIN_EMAIL}>Email Concierge</span>
-              <span className="text-[10px] text-[#64748B]">{ADMIN_EMAIL}</span>
+              <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]" title={ADMIN_EMAIL}>Email Concierge</span>
+              <span className="text-[10px] text-[#64748B] truncate max-w-full">{ADMIN_EMAIL}</span>
             </a>
 
             <a
@@ -98,12 +100,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </a>
           </div>
 
-          {/* Official Bank Account for Deposits */}
+          {/* Official Bank Account for 50% Deposits */}
           <div className="bg-[#1E1E1E] text-white p-4 rounded-2xl border border-red-500/30 space-y-2 shadow-md">
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <div className="flex items-center space-x-2">
                 <Landmark className="w-4 h-4 text-[#EE2B47]" />
-                <span className="text-xs sm:text-sm font-bold text-white">Deposit & Payment Bank Account</span>
+                <span className="text-xs sm:text-sm font-bold text-white">50% Down Payment Bank Deposit Account</span>
               </div>
               <button
                 type="button"
@@ -157,7 +159,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             {/* Embedded Google Maps Pin Widget */}
             <div className="w-full h-48 rounded-2xl overflow-hidden border border-gray-200 shadow-inner relative bg-[#FAFAFA]">
               <iframe
-                title="Mass View Lodge Location Pin"
+                title="A Lodge Zambia Location Pin"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -177,7 +179,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3">
-              <h3 className="text-xs font-bold text-[#1E1E1E] uppercase tracking-wider">Send a Message / Inquiries</h3>
+              <h3 className="text-xs font-bold text-[#1E1E1E] uppercase tracking-wider">Send a Message / Reservation Request</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   type="text"
@@ -206,7 +208,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               <textarea
                 rows={3}
                 required
-                placeholder="How can we assist your stay, meeting, or event in Lusaka?"
+                placeholder="How can we assist your stay in Lusaka?"
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 className="w-full px-3.5 py-2.5 text-xs bg-white border border-gray-300 rounded-xl text-[#1E1E1E] focus:outline-none focus:ring-2 focus:ring-[#1E1E1E]"
@@ -224,3 +226,4 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     </div>
   );
 };
+

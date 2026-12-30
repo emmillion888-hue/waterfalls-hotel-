@@ -119,13 +119,13 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
       <div className="flex items-center space-x-2 sm:space-x-3">
         <div className="hidden xl:flex items-center space-x-1.5 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-full border border-gray-100 shadow-sm text-xs lg:text-sm text-[#475569] font-medium">
           <MapPin className="w-3.5 h-3.5 text-[#EE2B47]" />
-          <span>Lusaka, Zambia</span>
+          <span>Foxdale, Lusaka</span>
         </div>
 
         {/* Single HTML Download Button */}
         <a
-          href="/mass-view-lodge-lusaka.html"
-          download="mass-view-lodge-lusaka.html"
+          href="/a-lodge-zambia.html"
+          download="a-lodge-zambia.html"
           target="_blank"
           rel="noopener noreferrer"
           title="Download complete standalone single-file HTML website"

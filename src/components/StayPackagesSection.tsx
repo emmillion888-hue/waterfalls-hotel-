@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CalendarDays, ArrowRight, Tag, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Tag, CheckCircle2 } from 'lucide-react';
 import { STAY_RATES_DATA } from '../data/lodgeData';
 
 interface StayPackagesSectionProps {
@@ -27,7 +27,7 @@ export const StayPackagesSection: React.FC<StayPackagesSectionProps> = ({ onSele
             Stay Longer & Save
           </h2>
           <p className="text-xs sm:text-sm lg:text-base text-[#64748B] mt-2.5 font-medium leading-relaxed">
-            Transparent rate comparison across all room types. Contact us for current rates and availability at Mass View Lodge.
+            Transparent rate comparison across all room types. Enjoy preferred rates for nightly, weekly, and monthly stays at A Lodge Zambia.
           </p>
         </div>
 

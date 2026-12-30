@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Phone, MessageCircle, Send, Calendar } from 'lucide-react';
 import { NavTab, RoomTab, Room, Language, StayPackage } from './types';
-import { ROOMS_DATA, LODGE_PHONE, WHATSAPP_LINK, TELEGRAM_LINK } from './data/lodgeData';
+import { LODGE_PHONE, WHATSAPP_PHONE, WHATSAPP_BACKUP_PHONE, WHATSAPP_LINK, TELEGRAM_LINK, ROOMS_DATA } from './data/lodgeData';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { ModusHero } from './components/ModusHero';
 import { TrustBadges } from './components/TrustBadges';
 import { RoomsSection } from './components/RoomsSection';
@@ -106,6 +107,7 @@ export default function App() {
   };
 
   return (
+    <ErrorBoundary>
     <div className="min-h-[100dvh] bg-[#D6E0EA] text-[#1E1E1E] font-sans overflow-x-hidden selection:bg-[#1E1E1E] selection:text-white relative">
       {/* Top Scroll Indicator Bar */}
       <ScrollProgress />
@@ -190,7 +192,7 @@ export default function App() {
                 <Logo size="md" variant="dark" />
               </div>
               <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                Comfortable accommodations, modern conference halls, and event venue spaces situated on Thabo Mbeki Road in Lusaka's vibrant Mass Media Area.
+                Lusaka's premier executive retreat. Serene executive suites, authentic Zambian hospitality, and modern luxury tucked away in Foxdale, Lusaka.
               </p>
             </div>
 
@@ -200,25 +202,25 @@ export default function App() {
               <ul className="space-y-1.5 text-xs text-[#94A3B8]">
                 <li><button onClick={() => handleNavSelect('home')} className="hover:text-white transition-colors cursor-pointer">Home</button></li>
                 <li><button onClick={() => handleNavSelect('about')} className="hover:text-white transition-colors cursor-pointer">About Us</button></li>
-                <li><button onClick={() => handleNavSelect('rooms')} className="hover:text-white transition-colors cursor-pointer">Rooms & Conferences</button></li>
-                <li><button onClick={() => handleNavSelect('packages')} className="hover:text-white transition-colors cursor-pointer">Stay & Event Packages</button></li>
-                <li><button onClick={() => handleNavSelect('guide')} className="hover:text-white transition-colors cursor-pointer">Lusaka Area Guide</button></li>
+                <li><button onClick={() => handleNavSelect('rooms')} className="hover:text-white transition-colors cursor-pointer">Rooms & Suites</button></li>
+                <li><button onClick={() => handleNavSelect('packages')} className="hover:text-white transition-colors cursor-pointer">Stay Longer Rates</button></li>
+                <li><button onClick={() => handleNavSelect('guide')} className="hover:text-white transition-colors cursor-pointer">Foxdale Local Guide</button></li>
                 <li><button onClick={() => handleNavSelect('reviews')} className="hover:text-white transition-colors cursor-pointer">Guest Reviews</button></li>
                 <li><button onClick={() => { const el = document.getElementById('faq-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-white transition-colors cursor-pointer">Frequently Asked Questions</button></li>
-                <li><button onClick={() => handleNavSelect('contact')} className="hover:text-white transition-colors cursor-pointer">Contact & Inquiries</button></li>
+                <li><button onClick={() => handleNavSelect('contact')} className="hover:text-white transition-colors cursor-pointer">Contact Concierge</button></li>
               </ul>
             </div>
 
             {/* Col 3: Nearby Highlights & Real-Time Weather */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Mass Media Environs</h4>
+              <h4 className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Foxdale Environs</h4>
               <ul className="space-y-1.5 text-xs text-[#94A3B8]">
-                <li>Thabo Mbeki Road Corridor</li>
-                <li>EastPark & Arcades Malls (5–7 min)</li>
-                <li>Lusaka CBD & Ministries (8–10 min)</li>
-                <li>Corporate & Media Headquarters</li>
-                <li>Restaurants, Cafes & Lounges</li>
-                <li>24/7 Security & Gated Parking</li>
+                <li>Foxdale Court Mall (3 min walk)</li>
+                <li>Pick n Pay Supermarket</li>
+                <li>Cafes & Artisan Coffee</li>
+                <li>Ice Cream & Dessert Shop</li>
+                <li>Restaurants & 24/7 ATMs</li>
+                <li>Meanwood Mutumbi Waterfall</li>
               </ul>
               {/* Real-time Lusaka Weather Widget */}
               <WeatherWidget />
@@ -226,15 +228,16 @@ export default function App() {
 
             {/* Col 4: Contact details */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Contact & Inquiries</h4>
-              <p className="text-xs text-[#94A3B8]">Plot 19062, Thabo Mbeki Road, Mass Media Area, Lusaka, Zambia</p>
-              <p className="text-xs text-white font-bold mt-1">Phone: +260 777 137 344</p>
-              <p className="text-xs text-[#25D366] font-bold">WhatsApp: +260 777 137 344</p>
+              <h4 className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Contact Concierge</h4>
+              <p className="text-xs text-[#94A3B8]">Olanimas Quarters, Off Zambezi Rd, Foxdale, Lusaka, Zambia</p>
+              <p className="text-xs text-white font-bold mt-1">Phone: {LODGE_PHONE}</p>
+              <p className="text-xs text-[#25D366] font-bold">WhatsApp: {WHATSAPP_PHONE}</p>
+              <p className="text-[10px] text-[#CBD5E1]">Alternative Line: {WHATSAPP_BACKUP_PHONE}</p>
               <button
                 onClick={() => handleOpenBooking()}
                 className="mt-3 bg-[#EE2B47] hover:bg-[#d4223d] text-white font-extrabold text-xs px-4 py-2 rounded-full transition-all shadow-md cursor-pointer"
               >
-                Inquire & Book
+                Book Your Stay
               </button>
             </div>
           </div>
@@ -267,7 +270,7 @@ export default function App() {
                 href={TELEGRAM_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Telegram Inquiries"
+                title="Telegram Concierge"
                 className="w-9 h-9 rounded-full bg-white/20 text-white hover:bg-[#0088cc] flex items-center justify-center transition-all shadow-sm cursor-pointer border border-white/20"
               >
                 <Send className="w-4 h-4 fill-current" />
@@ -284,14 +287,14 @@ export default function App() {
                 className="bg-[#EE2B47] hover:bg-[#d4223d] text-white px-5 py-2 rounded-full font-black text-xs flex items-center space-x-2 transition-all shadow-md cursor-pointer"
               >
                 <Calendar className="w-4 h-4 text-white" />
-                <span>Inquire & Book</span>
+                <span>Book Stay</span>
               </button>
             </div>
           </div>
 
           <div className="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#94A3B8] gap-2">
-            <p>© {new Date().getFullYear()} Mass View Lodge & Conference Center. All rights reserved.</p>
-            <p>Lusaka, Zambia • Plot 19062, Thabo Mbeki Road</p>
+            <p>© {new Date().getFullYear()} A Lodge Zambia. All rights reserved.</p>
+            <p>Foxdale, Lusaka • 100% Verified Property</p>
           </div>
         </footer>
 
@@ -340,5 +343,6 @@ export default function App() {
         onClose={() => setShowContactModal(false)}
       />
     </div>
+    </ErrorBoundary>
   );
 }

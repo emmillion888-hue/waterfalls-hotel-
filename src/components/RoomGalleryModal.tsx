@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { Room } from '../types';
 
@@ -10,11 +10,32 @@ interface RoomGalleryModalProps {
 export const RoomGalleryModal: React.FC<RoomGalleryModalProps> = ({ room, onClose }) => {
   const [activeIdx, setActiveIdx] = useState(0);
 
+  const images = room
+    ? (room.galleryImages && room.galleryImages.length > 0 ? room.galleryImages : [room.image])
+    : [];
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [room?.id]);
+
+  useEffect(() => {
+    if (!room) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight' && images.length > 1) {
+        setActiveIdx((prev) => (prev + 1) % images.length);
+      }
+      if (e.key === 'ArrowLeft' && images.length > 1) {
+        setActiveIdx((prev) => (prev - 1 + images.length) % images.length);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [room, images.length, onClose]);
+
   if (!room) return null;
 
-  const images = room.galleryImages && room.galleryImages.length > 0
-    ? room.galleryImages
-    : [room.image];
+  const safeIdx = Math.min(activeIdx, Math.max(0, images.length - 1));
 
   const handleNext = () => {
     setActiveIdx((prev) => (prev + 1) % images.length);
@@ -25,20 +46,26 @@ export const RoomGalleryModal: React.FC<RoomGalleryModalProps> = ({ room, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-5xl bg-[#1C1512] rounded-[22px] overflow-hidden border border-[#E4C767]/30 shadow-2xl flex flex-col max-h-[94vh]">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md animate-fade-in"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-5xl bg-[#1C1512] rounded-[22px] overflow-hidden border border-[#E4C767]/30 shadow-2xl flex flex-col max-h-[94vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="px-4 sm:px-6 py-3.5 bg-[#120D0A] border-b border-[#E4C767]/20 flex items-center justify-between z-10">
           <div className="flex items-center space-x-2">
             <ImageIcon className="w-5 h-5 text-[#E4C767]" />
             <div>
               <h3 className="text-base sm:text-lg font-bold text-[#F5EFE6]">{room.name} — Photo Gallery</h3>
-              <p className="text-xs text-[#B8AC9C]">Image {activeIdx + 1} of {images.length}</p>
+              <p className="text-xs text-[#B8AC9C]">Image {safeIdx + 1} of {images.length}</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-[#241B16] hover:bg-[#A8563C] text-[#F5EFE6] transition-colors focus-visible:ring-2 focus-visible:ring-[#E4C767] focus-visible:outline-none"
+            className="p-2 rounded-full bg-[#241B16] hover:bg-[#A8563C] text-[#F5EFE6] transition-colors focus-visible:ring-2 focus-visible:ring-[#E4C767] focus-visible:outline-none cursor-pointer"
             aria-label="Close Gallery"
           >
             <X className="w-5 h-5" />
@@ -48,8 +75,8 @@ export const RoomGalleryModal: React.FC<RoomGalleryModalProps> = ({ room, onClos
         {/* Main Viewing Stage */}
         <div className="relative flex-1 bg-black flex items-center justify-center min-h-[300px] sm:min-h-[480px] overflow-hidden">
           <img
-            src={images[activeIdx]}
-            alt={`${room.name} gallery photo ${activeIdx + 1}`}
+            src={images[safeIdx]}
+            alt={`${room.name} gallery photo ${safeIdx + 1}`}
             loading="lazy"
             decoding="async"
             onError={(e) => {

@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Star, ShieldCheck, MessageSquarePlus, X, Check } from 'lucide-react';
 import { REVIEWS_DATA } from '../data/lodgeData';
 import { GuestReview } from '../types';
-import { db } from '../lib/firebase';
-import { collection, onSnapshot, addDoc, query, orderBy, serverTimestamp } from 'firebase/firestore';
+import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { collection, onSnapshot, addDoc, query, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 
 export const ReviewsSection: React.FC = () => {
   const [firestoreReviews, setFirestoreReviews] = useState<GuestReview[]>([]);
@@ -19,33 +19,38 @@ export const ReviewsSection: React.FC = () => {
     roomStayed: 'Deluxe Suite'
   });
   const [submittedMessage, setSubmittedMessage] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    const reviewsPath = 'reviews';
     try {
-      const q = query(collection(db, 'reviews'), orderBy('createdAt', 'desc'));
+      const q = query(collection(db, reviewsPath), orderBy('createdAt', 'desc'), limit(50));
       const unsubscribe = onSnapshot(q, (snapshot) => {
         const loaded: GuestReview[] = snapshot.docs.map((doc) => {
           const data = doc.data();
+          const authorText = typeof data.authorName === 'string' && data.authorName.trim()
+            ? data.authorName
+            : (typeof data.author === 'string' && data.author.trim() ? data.author : 'Guest');
           return {
             id: doc.id,
-            author: data.authorName || data.author || 'Guest',
-            rating: data.rating || 5,
-            date: data.date || 'Recent',
-            category: (data.category as any) || 'Business',
-            verified: true,
-            title: data.title || 'Guest Review',
-            comment: data.comment || '',
-            roomStayed: data.roomStayed || 'Deluxe Suite'
+            author: authorText,
+            rating: typeof data.rating === 'number' ? Math.max(1, Math.min(5, data.rating)) : 5,
+            date: typeof data.date === 'string' ? data.date : 'Recent',
+            category: ['Business', 'Couples', 'Families', 'Solo'].includes(data.category) ? data.category : 'Business',
+            verified: Boolean(data.verified ?? true),
+            title: typeof data.title === 'string' && data.title.trim() ? data.title : 'Guest Review',
+            comment: typeof data.comment === 'string' ? data.comment : '',
+            roomStayed: typeof data.roomStayed === 'string' ? data.roomStayed : 'Deluxe Suite'
           };
         });
         setFirestoreReviews(loaded);
       }, (err) => {
-        console.warn('Firestore snapshot subscription error:', err);
+        handleFirestoreError(err, OperationType.LIST, reviewsPath);
       });
       return () => unsubscribe();
     } catch (err) {
-      console.warn('Firestore initialization error:', err);
+      handleFirestoreError(err, OperationType.LIST, reviewsPath);
     }
   }, []);
 
@@ -60,42 +65,31 @@ export const ReviewsSection: React.FC = () => {
 
   const handleAddReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newReview.comment.trim()) return;
+    const trimmedComment = newReview.comment.trim().slice(0, 1500);
+    if (!trimmedComment) return;
 
+    const cleanAuthor = (newReview.author.trim() || 'Valued Guest').slice(0, 100);
+    const cleanTitle = (newReview.title.trim() || 'Wonderful experience').slice(0, 120);
+    const cleanRating = Math.max(1, Math.min(5, Number(newReview.rating) || 5));
+
+    setSubmitError('');
     setIsSubmitting(true);
     const reviewData = {
-      authorName: newReview.author.trim() || 'Valued Guest',
-      author: newReview.author.trim() || 'Valued Guest',
-      rating: Number(newReview.rating),
-      date: 'Just now',
+      authorName: cleanAuthor,
+      author: cleanAuthor,
+      rating: cleanRating,
+      date: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
       category: newReview.category,
       verified: true,
-      title: newReview.title.trim() || 'Wonderful experience',
-      comment: newReview.comment.trim(),
-      roomStayed: newReview.roomStayed,
+      title: cleanTitle,
+      comment: trimmedComment,
+      roomStayed: newReview.roomStayed.slice(0, 80),
       createdAt: new Date().toISOString(),
       timestamp: serverTimestamp()
     };
 
     try {
       await addDoc(collection(db, 'reviews'), reviewData);
-    } catch (err) {
-      console.error('Error saving review to Firestore:', err);
-      // fallback local append if offline
-      const created: GuestReview = {
-        id: `rev-${Date.now()}`,
-        author: reviewData.author,
-        rating: reviewData.rating,
-        date: 'Just now',
-        category: reviewData.category,
-        verified: true,
-        title: reviewData.title,
-        comment: reviewData.comment,
-        roomStayed: reviewData.roomStayed
-      };
-      setFirestoreReviews((prev) => [created, ...prev]);
-    } finally {
-      setIsSubmitting(false);
       setSubmittedMessage(true);
       setTimeout(() => {
         setSubmittedMessage(false);
@@ -109,6 +103,11 @@ export const ReviewsSection: React.FC = () => {
           roomStayed: 'Deluxe Suite'
         });
       }, 1800);
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, 'reviews');
+      setSubmitError('Unable to publish your review right now. Please try again in a moment.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -137,7 +136,7 @@ export const ReviewsSection: React.FC = () => {
               Guest Experiences & Reviews
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-medium">
-              Read authentic feedback from travelers, conference attendees, and guests who stayed at Mass View Lodge.
+              Read authentic feedback from travelers, business leaders, and couples who stayed at A Lodge Zambia.
             </p>
           </div>
 
@@ -189,13 +188,15 @@ export const ReviewsSection: React.FC = () => {
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center space-x-3">
                         <div className="w-10 h-10 rounded-full bg-[#1E1E1E] text-white font-black text-sm flex items-center justify-center shrink-0 border border-white/20">
-                          {rev.author.charAt(0)}
+                          {(rev.author || 'G').charAt(0).toUpperCase()}
                         </div>
                         <div>
                           <h4 className="text-sm font-bold text-[#1E1E1E] flex items-center gap-1.5">
                             <span>{rev.author}</span>
                             {rev.verified && (
-                              <ShieldCheck className="w-4 h-4 text-[#EE2B47]" title="Verified Guest" />
+                              <span title="Verified Guest" className="inline-flex">
+                                <ShieldCheck className="w-4 h-4 text-[#EE2B47]" />
+                              </span>
                             )}
                           </h4>
                           <p className="text-[11px] text-[#64748B]">
@@ -247,13 +248,14 @@ export const ReviewsSection: React.FC = () => {
             >
               <button
                 onClick={() => setShowWriteModal(false)}
-                className="absolute top-4 right-4 text-[#64748B] hover:text-[#1E1E1E] p-2 rounded-full bg-gray-100 transition-colors"
+                aria-label="Close review modal"
+                className="absolute top-4 right-4 text-[#64748B] hover:text-[#1E1E1E] p-2 rounded-full bg-gray-100 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <h3 className="text-lg font-extrabold text-[#1E1E1E] mb-1">Leave a Guest Review</h3>
-              <p className="text-xs text-[#64748B] mb-5 font-medium">Share your experience at Mass View Lodge & Conference Center.</p>
+              <p className="text-xs text-[#64748B] mb-5 font-medium">Share your experience at A Lodge Zambia.</p>
 
               {submittedMessage ? (
                 <div className="p-6 bg-emerald-50 text-emerald-800 rounded-2xl text-center space-y-2 border border-emerald-200">
@@ -299,8 +301,8 @@ export const ReviewsSection: React.FC = () => {
                         onChange={(e) => setNewReview({ ...newReview, roomStayed: e.target.value })}
                         className="w-full bg-[#FAFAFA] border border-gray-300 rounded-xl px-3 py-2 text-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
                       >
-                        <option value="Single Room">Single Room</option>
-                        <option value="Standard Double">Standard Double</option>
+                        <option value="Deluxe Suite">Deluxe Suite</option>
+                        <option value="Signature Room">Signature Room</option>
                         <option value="Executive Suite">Executive Suite</option>
                       </select>
                     </div>
@@ -351,6 +353,12 @@ export const ReviewsSection: React.FC = () => {
                       className="w-full bg-[#FAFAFA] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
                     />
                   </div>
+
+                  {submitError && (
+                    <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-[#EE2B47]">
+                      {submitError}
+                    </div>
+                  )}
 
                   <button
                     type="submit"

@@ -5,15 +5,26 @@
       "description": "Guest reviews for A Lodge Zambia",
       "type": "object",
       "properties": {
-        "authorName": { "type": "string" },
-        "authorLocation": { "type": "string" },
-        "rating": { "type": "number" },
-        "date": { "type": "string" },
-        "comment": { "type": "string" },
-        "roomStayed": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorLocation": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "date": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "enum": ["Business", "Couples", "Families", "Solo"] },
+        "verified": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "roomStayed": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 }
       },
-      "required": ["authorName", "rating", "comment"]
+      "required": ["authorName", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": "reviews",
+      "description": "Public guest reviews collection"
     }
   }
 }
+

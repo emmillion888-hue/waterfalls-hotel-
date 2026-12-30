@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ShieldCheck, Wifi, Car, Snowflake, Microwave, Sparkles, Shirt, CheckCircle } from 'lucide-react';
+import { X, ShieldCheck, Wifi, Car, Snowflake, Microwave, ConciergeBell, Shirt, CheckCircle } from 'lucide-react';
 import { FACILITIES_DATA } from '../data/lodgeData';
 
 interface FacilitiesModalProps {
@@ -22,6 +22,8 @@ export const FacilitiesModal: React.FC<FacilitiesModalProps> = ({ isOpen, onClos
         return <Snowflake className="w-5 h-5 text-[#EE2B47]" />;
       case 'Microwave':
         return <Microwave className="w-5 h-5 text-[#EE2B47]" />;
+      case 'ConciergeBell':
+        return <ConciergeBell className="w-5 h-5 text-[#EE2B47]" />;
       case 'Shirt':
         return <Shirt className="w-5 h-5 text-[#EE2B47]" />;
       default:
@@ -35,7 +37,7 @@ export const FacilitiesModal: React.FC<FacilitiesModalProps> = ({ isOpen, onClos
         {/* Header */}
         <div className="p-5 sm:p-6 bg-[#1E1E1E] text-white flex items-center justify-between border-b border-gray-200">
           <div>
-            <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Mass View Lodge</span>
+            <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">A Lodge Zambia</span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">Facilities & Amenities</h2>
           </div>
           <button

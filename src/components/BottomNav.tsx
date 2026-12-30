@@ -17,9 +17,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeRoom, onSelectRoom }
             onClick={() => onSelectRoom('deluxe')}
             className="min-h-[36px] px-5 sm:px-6 rounded-full text-xs sm:text-sm font-extrabold bg-[#1E1E1E] text-white shadow-sm transition-all flex items-center justify-center space-x-2 whitespace-nowrap cursor-pointer"
           >
-            <span>Accommodation & Conferences</span>
+            <span>Accommodation</span>
             <span className="text-[#EE2B47]">•</span>
-            <span className="text-gray-300 font-medium">Contact for Rates & Availability</span>
+            <span className="text-gray-300 font-medium">K749 / night</span>
           </button>
         </div>
       </div>

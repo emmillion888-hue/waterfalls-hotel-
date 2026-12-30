@@ -9,7 +9,6 @@ import {
   CloudFog, 
   Wind, 
   Droplets, 
-  Thermometer, 
   RefreshCw,
   MapPin
 } from 'lucide-react';
@@ -27,11 +26,9 @@ interface WeatherData {
 export const WeatherWidget: React.FC = () => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<boolean>(false);
 
   const fetchWeather = async () => {
     setLoading(true);
-    setError(false);
     try {
       // Open-Meteo Lusaka Coordinates: Lat -15.3875, Lon 28.3228
       const res = await fetch(
@@ -113,7 +110,7 @@ export const WeatherWidget: React.FC = () => {
   const getWeatherIcon = (code: number, isDay: boolean) => {
     switch (code) {
       case 0:
-        return isDay ? <Sun className="w-5 h-5 text-[#EE2B47] animate-spin-slow" /> : <Sun className="w-5 h-5 text-indigo-300" />;
+        return isDay ? <Sun className="w-5 h-5 text-[#EE2B47]" /> : <Sun className="w-5 h-5 text-indigo-300" />;
       case 1:
       case 2:
         return <CloudSun className="w-5 h-5 text-[#EE2B47]" />;
@@ -148,7 +145,7 @@ export const WeatherWidget: React.FC = () => {
         <div className="flex items-center space-x-1.5">
           <MapPin className="w-3.5 h-3.5 text-[#EE2B47]" />
           <span className="text-[11px] font-bold text-gray-200 tracking-wide">
-            Lusaka Weather
+            Lusaka Weather (Foxdale)
           </span>
         </div>
         <button
@@ -165,10 +162,6 @@ export const WeatherWidget: React.FC = () => {
         <div className="py-2 flex items-center justify-center space-x-2 text-xs text-gray-400">
           <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#EE2B47]" />
           <span>Fetching live weather...</span>
-        </div>
-      ) : error && !weather ? (
-        <div className="py-2 text-[11px] text-gray-400 text-center">
-          <span>Live weather unavailable. Lusaka climate is currently mild & sunny (~22°C).</span>
         </div>
       ) : weather ? (
         <div className="pt-2 space-y-2">

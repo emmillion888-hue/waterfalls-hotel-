@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Utensils, Zap, MapPin, ChevronDown, ChevronUp, Clock, CreditCard, Award, ExternalLink, MessageCircle } from 'lucide-react';
-import { LODGE_PHONE, WHATSAPP_LINK, LODGE_ADDRESS, GOOGLE_MAPS_LINK } from '../data/lodgeData';
+import { Star, ShieldCheck, Utensils, Zap, MapPin, ChevronDown, ChevronUp, Clock, CreditCard, Award, ExternalLink, MessageCircle } from 'lucide-react';
+import { WHATSAPP_LINK, LODGE_ADDRESS, GOOGLE_MAPS_LINK } from '../data/lodgeData';
 import { Language } from '../types';
 
 interface AboutSectionProps {
@@ -18,28 +18,28 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
 
   const faqs = [
     {
-      q: 'Where is Mass View Lodge located?',
-      a: 'Mass View Lodge is located at Plot 19062, Thabo Mbeki Road, Mass Media Area, Lusaka, Zambia. It is conveniently situated close to major media houses, corporate offices, and central commercial areas.'
-    },
-    {
-      q: 'What types of conference and event facilities are available?',
-      a: 'We offer versatile conference and meeting rooms suitable for corporate workshops, trainings, seminars, board meetings, and strategy sessions, as well as grounds and venue spaces for social celebrations like birthdays, anniversaries, and private functions.'
-    },
-    {
-      q: 'How do I inquire about room rates and conference venue hire?',
-      a: 'You can contact our reception directly via Phone or WhatsApp at +260 777 137 344 or use the booking inquiry form on this website to receive customized packages and current availability.'
-    },
-    {
-      q: 'Is there catering available for meetings and events?',
-      a: 'Yes, we provide on-site catering including tea breaks, buffet meals, refreshments, and custom menu options tailored to your conference or event requirements.'
-    },
-    {
-      q: 'Is secure parking available on the premises?',
-      a: 'Yes, Mass View Lodge features secure, gated on-site parking with 24/7 security personnel for all resident guests and event attendees.'
-    },
-    {
       q: 'What are the check-in and check-out times?',
-      a: 'Standard check-in begins from 14:00 (2:00 PM) and check-out is by 11:00 AM. Flexible arrangements can be coordinated with the front desk team upon request.'
+      a: 'Standard check-in begins at 14:00 (2:00 PM), and check-out is by 11:00 AM. Early check-in or late check-out options are available upon request, subject to room availability.'
+    },
+    {
+      q: 'Is there a kitchen in the rooms for self-catering?',
+      a: 'Yes! Every room and executive suite features a private, fully equipped kitchen with a microwave, refrigerator, electric kettle, cookware, and dining utensils.'
+    },
+    {
+      q: 'How far is A Lodge Zambia from the airport?',
+      a: 'We are located approximately 25 minutes drive from Kenneth Kaunda International Airport (LUN). Private chauffeured airport transfers can be booked directly through our concierge.'
+    },
+    {
+      q: 'Is there continuous power supply during load-shedding?',
+      a: 'Absolutely. We have 24/7 automatic back-up power systems ensuring uninterrupted lighting, Wi-Fi, refrigeration, and security throughout your stay.'
+    },
+    {
+      q: 'What payment methods do you accept?',
+      a: 'We accept Zambian Kwacha (ZMW), US Dollars (USD), VISA & MasterCard credit/debit cards, Airtel Money, MTN Mobile Money, and direct bank wire transfers.'
+    },
+    {
+      q: 'How close is the lodge to shopping and restaurants?',
+      a: 'Foxdale Court Shopping Mall is just a 3-minute walk (~300 meters) away. You will find Pick n Pay supermarket, artisan cafes, dessert shops, restaurants, and 24/7 ATMs.'
     }
   ];
 
@@ -51,42 +51,45 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-2 bg-[#FAFAFA] border border-gray-200 px-4 py-1.5 rounded-full text-xs lg:text-sm font-extrabold text-[#EE2B47] uppercase tracking-widest shadow-sm">
             <ShieldCheck className="w-4 h-4 text-[#EE2B47]" />
-            <span>Hospitality & Conference Excellence</span>
+            <span>Our Heritage & Hospitality Philosophy</span>
           </div>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E1E1E] tracking-tight">
-            Mass View Lodge & Conference Center
+            A Signature Executive Sanctuary in Foxdale, Lusaka
           </h2>
           <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
-            Your destination for comfortable accommodation, executive conference venues, and memorable private functions located on Thabo Mbeki Road in the Mass Media Area of Lusaka.
+            Combining modern elegance with genuine Zambian warmth. Designed for corporate executives, international diplomats, and discerning travelers seeking peaceful luxury.
           </p>
         </div>
 
         {/* KEY HIGHLIGHT STATS BAR */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 lg:p-8 bg-[#FAFAFA] rounded-2xl border border-gray-200/80 shadow-sm">
-          <div className="text-center p-3 border-r border-gray-200/60 last:border-none">
+          <div className="text-center p-3 md:border-r md:border-gray-200/60">
             <div className="text-xl sm:text-2xl lg:text-3xl font-black text-[#1E1E1E]">100%</div>
             <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Verified Property</div>
           </div>
-          <div className="text-center p-3 border-r border-gray-200/60 last:border-none">
-            <div className="text-xl sm:text-2xl lg:text-3xl font-black text-[#EE2B47]">Prime</div>
-            <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Mass Media Location</div>
+          <div className="text-center p-3 md:border-r md:border-gray-200/60">
+            <div className="text-xl sm:text-2xl lg:text-3xl font-black text-[#EE2B47]">3 Min</div>
+            <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Walk to Foxdale Mall</div>
           </div>
-          <div className="text-center p-3 border-r border-gray-200/60 last:border-none">
+          <div className="text-center p-3 md:border-r md:border-gray-200/60">
             <div className="text-xl sm:text-2xl lg:text-3xl font-black text-[#1E1E1E]">24/7</div>
-            <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Front Desk & Security</div>
+            <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Guarded Security</div>
           </div>
           <div className="text-center p-3">
-            <div className="text-xl sm:text-2xl lg:text-3xl font-black text-[#EE2B47]">Events</div>
-            <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Conferences & Grounds</div>
+            <div className="text-xl sm:text-2xl lg:text-3xl font-black text-[#EE2B47] inline-flex items-center justify-center gap-1.5">
+              <span>4.9</span>
+              <Star className="w-5 h-5 sm:w-6 sm:h-6 fill-[#EE2B47] text-[#EE2B47]" />
+            </div>
+            <div className="text-[11px] lg:text-xs font-bold text-[#64748B] uppercase tracking-wider mt-0.5">Guest Satisfaction</div>
           </div>
         </div>
 
         {/* INTERACTIVE NAVIGATION TABS */}
         <div className="flex flex-wrap items-center justify-center gap-2 border-b border-gray-200 pb-3">
           {[
-            { id: 'story', label: 'Our Story & Hospitality' },
-            { id: 'pillars', label: 'Lodge & Venue Features' },
-            { id: 'location', label: 'Mass Media Location' },
+            { id: 'story', label: 'Our Story & Vision' },
+            { id: 'pillars', label: 'Hospitality Pillars' },
+            { id: 'location', label: 'Prime Environs' },
             { id: 'faqs', label: 'FAQs & Policies' }
           ].map((tab) => (
             <button
@@ -107,41 +110,41 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
         {activeTab === 'story' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-[#FAFAFA] p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-sm animate-fade-in">
             <div className="space-y-4">
-              <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Comfort & Venue Excellence in Lusaka</span>
+              <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Lusaka's Home of Comfort</span>
               <h3 className="text-xl sm:text-2xl font-bold text-[#1E1E1E]">
-                Dedicated to Restful Stays & Productive Gatherings
+                Created for Rest, Security & Distinctive Living
               </h3>
               <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                Located at Plot 19062, Thabo Mbeki Road in the Mass Media Area, Mass View Lodge (also known as Mass View Lodge and Conference Center) provides a warm, hospitable environment for both resident guests and event organizers in Lusaka.
+                Tucked away in the serene, elevated enclave of Foxdale, A Lodge Zambia was designed as an executive sanctuary for travelers who value privacy without compromising on location. 
               </p>
               <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                Whether you are attending business meetings in Lusaka, hosting corporate seminars and workshops, organizing private celebrations, or seeking a quiet retreat, our dedicated team is committed to delivering exceptional service.
+                Whether you are staying for a weekend corporate trip, a long-term diplomatic assignment, or a quiet family getaway, our main executive lodge offers self-contained rooms and suites furnished with custom executive decor, private kitchens, and rainfall bathrooms.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3">
                 <div className="flex items-center space-x-2 bg-white px-3.5 py-2 rounded-xl border border-gray-200 shadow-sm text-xs font-bold text-[#1E1E1E]">
                   <ShieldCheck className="w-4 h-4 text-[#EE2B47]" />
-                  <span>24/7 Gated Security & Parking</span>
+                  <span>Private Electronic Gates</span>
                 </div>
                 <div className="flex items-center space-x-2 bg-white px-3.5 py-2 rounded-xl border border-gray-200 shadow-sm text-xs font-bold text-[#1E1E1E]">
                   <Utensils className="w-4 h-4 text-[#EE2B47]" />
-                  <span>Dining & Event Catering</span>
+                  <span>Private In-Suite Kitchens</span>
                 </div>
               </div>
             </div>
 
             <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-lg group h-64 sm:h-80">
               <img
-                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
-                alt="Mass View Lodge & Conference Center"
+                src="https://res.cloudinary.com/ewsuif8l/image/upload/v1785467391/Dusk_building_exterior_photo_enh__202607310508_vz5chl.jpg"
+                alt="A Lodge Zambia Building Exterior at Dusk"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="text-xs font-bold text-[#EE2B47]">Mass View Lodge</p>
-                <p className="text-[11px] text-white/80 mt-0.5">Plot 19062, Thabo Mbeki Road, Mass Media Area, Lusaka</p>
+                <p className="text-xs font-bold text-[#EE2B47]">A Lodge Zambia Dusk Sanctuary</p>
+                <p className="text-[11px] text-white/80 mt-0.5">Quiet executive surroundings in Foxdale, Lusaka</p>
               </div>
             </div>
           </div>
@@ -154,9 +157,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#EE2B47] shadow-sm">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#1E1E1E] text-sm">24/7 Guarded Security</h4>
+              <h4 className="font-bold text-[#1E1E1E] text-sm">24/7 Guarded Perimeter</h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Gated perimeter with round-the-clock security personnel and secure parking for resident guests and visitors.
+                Constant security guards, electric perimeter fencing, and high-definition CCTV monitoring ensure absolute safety for our guests and vehicles.
               </p>
             </div>
 
@@ -164,9 +167,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#EE2B47] shadow-sm">
                 <Utensils className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#1E1E1E] text-sm">Dining & Event Catering</h4>
+              <h4 className="font-bold text-[#1E1E1E] text-sm">In-Suite Kitchenette</h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Full catering service for conference tea breaks, corporate lunches, buffet meals, and private banquet events.
+                Enjoy full culinary freedom with microwave, fridge, kettle, and cookware in every suite, plus custom breakfast options.
               </p>
             </div>
 
@@ -174,9 +177,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#1E1E1E] shadow-sm">
                 <Zap className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#1E1E1E] text-sm">Backup Power & Utilities</h4>
+              <h4 className="font-bold text-[#1E1E1E] text-sm">24/7 Power & High-Speed Fiber</h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Reliable backup power systems ensuring continuous lighting, connectivity, and uninterrupted events.
+                Uninterrupted solar power backup and dedicated fiber Wi-Fi throughout all lodge areas.
               </p>
             </div>
 
@@ -184,9 +187,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#25D366] shadow-sm">
                 <Clock className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#1E1E1E] text-sm">Daily Housekeeping</h4>
+              <h4 className="font-bold text-[#1E1E1E] text-sm">Daily Maid Housekeeping</h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Dedicated daily cleaning, fresh linens, tidy rooms, and responsive front desk assistance throughout your stay.
+                Professional daily room cleaning, bed making, fresh towels, and laundry/ironing service available upon request.
               </p>
             </div>
 
@@ -194,9 +197,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#EE2B47] shadow-sm">
                 <Award className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#1E1E1E] text-sm">Conference & Meeting Halls</h4>
+              <h4 className="font-bold text-[#1E1E1E] text-sm">Personal Concierge Service</h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Flexible venue configurations suitable for board meetings, seminars, group trainings, and corporate presentations.
+                On-call assistance for airport pickups, rental cars, local restaurant bookings, and safari excursion planning.
               </p>
             </div>
 
@@ -204,9 +207,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#EE2B47] shadow-sm">
                 <CreditCard className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-[#1E1E1E] text-sm">Flexible Direct Payment</h4>
+              <h4 className="font-bold text-[#1E1E1E] text-sm">Flexible Direct Payments</h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Convenient payment options via Mobile Money, Bank Transfer, Card payment, or Cash at the front desk.
+                Easy payment via Mobile Money (Airtel/MTN), Bank Deposits, Card processing, or Cash upon arrival.
               </p>
             </div>
           </div>
@@ -217,8 +220,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
           <div className="bg-[#FAFAFA] p-6 sm:p-8 rounded-3xl border border-gray-200 space-y-6 animate-fade-in">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-200">
               <div>
-                <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Neighborhood Advantage</span>
-                <h3 className="text-lg sm:text-2xl font-bold text-[#1E1E1E]">Mass Media Area, Lusaka, Zambia</h3>
+                <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Neighborhood Privilege</span>
+                <h3 className="text-lg sm:text-2xl font-bold text-[#1E1E1E]">Olanimas Quarters, Foxdale, Lusaka</h3>
                 <p className="text-xs sm:text-sm text-[#64748B] mt-1">{LODGE_ADDRESS}</p>
               </div>
               <a
@@ -235,21 +238,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 bg-white rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                <span className="text-[10px] font-black text-[#EE2B47] uppercase tracking-wider bg-red-50 px-2.5 py-1 rounded-full">Immediate Access</span>
-                <h4 className="font-bold text-[#1E1E1E] text-sm">Thabo Mbeki Road</h4>
-                <p className="text-xs text-[#64748B]">Central arterial connecting corporate hubs, media companies, and Lusaka commercial centers.</p>
+                <span className="text-[10px] font-black text-[#EE2B47] uppercase tracking-wider bg-red-50 px-2.5 py-1 rounded-full">3 Min Walk</span>
+                <h4 className="font-bold text-[#1E1E1E] text-sm">Foxdale Court Mall</h4>
+                <p className="text-xs text-[#64748B]">Pick n Pay, cafes, ice cream parlor, restaurants, and 24/7 ATMs right at your doorstep.</p>
               </div>
 
               <div className="p-4 bg-white rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                <span className="text-[10px] font-black text-[#1E1E1E] uppercase tracking-wider bg-gray-100 px-2.5 py-1 rounded-full">5–7 Min Drive</span>
-                <h4 className="font-bold text-[#1E1E1E] text-sm">EastPark & Arcades Malls</h4>
-                <p className="text-xs text-[#64748B]">Premier shopping, banking halls, cafes, international dining, and entertainment.</p>
+                <span className="text-[10px] font-black text-[#1E1E1E] uppercase tracking-wider bg-gray-100 px-2.5 py-1 rounded-full">25 Min Drive</span>
+                <h4 className="font-bold text-[#1E1E1E] text-sm">Kenneth Kaunda Airport (LUN)</h4>
+                <p className="text-xs text-[#64748B]">Direct access via Great East Rd avoiding central city gridlock.</p>
               </div>
 
               <div className="p-4 bg-white rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                <span className="text-[10px] font-black text-[#EE2B47] uppercase tracking-wider bg-red-50 px-2.5 py-1 rounded-full">8–10 Min Drive</span>
-                <h4 className="font-bold text-[#1E1E1E] text-sm">Lusaka Central CBD</h4>
-                <p className="text-xs text-[#64748B]">Rapid connectivity to government ministries, bank headquarters, and diplomatic missions.</p>
+                <span className="text-[10px] font-black text-[#EE2B47] uppercase tracking-wider bg-red-50 px-2.5 py-1 rounded-full">Nearby Attraction</span>
+                <h4 className="font-bold text-[#1E1E1E] text-sm">Meanwood Mutumbi Waterfalls</h4>
+                <p className="text-xs text-[#64748B]">Scenic nature walking trails and natural waterfall cascades just 10 minutes drive.</p>
               </div>
             </div>
           </div>
@@ -291,8 +294,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
         {/* BOTTOM ACTION CTA */}
         <div className="bg-[#1E1E1E] text-white p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-white/10">
           <div className="space-y-1.5 text-center md:text-left">
-            <h3 className="text-lg sm:text-xl font-bold text-white">Experience Mass View Lodge & Conference Center</h3>
-            <p className="text-xs text-[#CBD5E1]">Inquire today for comfortable lodging, meeting venues, and event catering.</p>
+            <h3 className="text-lg sm:text-xl font-bold text-white">Experience Executive Luxury in Lusaka</h3>
+            <p className="text-xs text-[#CBD5E1]">Reserve your executive room or suite directly for best guaranteed rates.</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {onOpenBooking && (
@@ -300,7 +303,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
                 onClick={onOpenBooking}
                 className="bg-[#EE2B47] hover:bg-[#d4223d] text-white font-extrabold text-xs px-6 py-3 rounded-full transition-all shadow-md cursor-pointer"
               >
-                Inquire & Book
+                Book Your Stay
               </button>
             )}
             <a
@@ -310,7 +313,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
               className="bg-white text-[#1E1E1E] hover:bg-gray-100 font-extrabold text-xs px-5 py-3 rounded-full transition-all shadow-md flex items-center space-x-2 cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>WhatsApp Inquiries</span>
+              <span>WhatsApp Concierge</span>
             </a>
           </div>
         </div>

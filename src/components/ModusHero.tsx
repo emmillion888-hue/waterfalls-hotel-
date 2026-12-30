@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Calendar, Phone, MessageCircle, Home, Building2, BedDouble, Tag, MapPin, MessageSquare, PhoneCall, ShieldCheck } from 'lucide-react';
+import { Menu, X, Calendar, Phone, MessageCircle, Home, Building2, BedDouble, Tag, MapPin, MessageSquare, PhoneCall } from 'lucide-react';
 import { NavTab, RoomTab, Language } from '../types';
 import { Logo } from './Logo';
 import { LanguageToggle } from './LanguageToggle';
@@ -36,27 +36,34 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
 
   useEffect(() => {
     const vidA = videoRefA.current;
-    if (vidA) {
-      vidA.muted = true;
-      vidA.defaultMuted = true;
-      vidA.playsInline = true;
-      
-      const playPromise = vidA.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          const handleInteraction = () => {
-            if (videoRefA.current) videoRefA.current.play().catch(() => {});
-            if (videoRefB.current) videoRefB.current.play().catch(() => {});
-            window.removeEventListener('click', handleInteraction);
-            window.removeEventListener('touchstart', handleInteraction);
-            window.removeEventListener('scroll', handleInteraction);
-          };
-          window.addEventListener('click', handleInteraction);
-          window.addEventListener('touchstart', handleInteraction);
-          window.addEventListener('scroll', handleInteraction, { passive: true });
-        });
-      }
+    if (!vidA) return;
+
+    vidA.muted = true;
+    vidA.defaultMuted = true;
+    vidA.playsInline = true;
+
+    const handleInteraction = () => {
+      if (videoRefA.current) videoRefA.current.play().catch(() => {});
+      if (videoRefB.current) videoRefB.current.play().catch(() => {});
+      window.removeEventListener('click', handleInteraction);
+      window.removeEventListener('touchstart', handleInteraction);
+      window.removeEventListener('scroll', handleInteraction);
+    };
+
+    const playPromise = vidA.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        window.addEventListener('click', handleInteraction);
+        window.addEventListener('touchstart', handleInteraction);
+        window.addEventListener('scroll', handleInteraction, { passive: true });
+      });
     }
+
+    return () => {
+      window.removeEventListener('click', handleInteraction);
+      window.removeEventListener('touchstart', handleInteraction);
+      window.removeEventListener('scroll', handleInteraction);
+    };
   }, []);
 
   const handleTimeUpdate = (current: 'A' | 'B') => {
@@ -108,24 +115,25 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
     { id: 'contact', label: lang === 'ny' ? 'Lankhulani' : 'Contacts', icon: <PhoneCall className="w-4 h-4" /> },
   ];
 
+  const posterSrc = "https://res.cloudinary.com/ewsuif8l/video/upload/so_0,f_auto,q_auto/InShot_20260730_100104982_bnxlkw.jpg";
+
   return (
-    <section className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0F0D0C] text-white shadow-2xl border border-white/20 my-2 sm:my-3 min-h-[480px] sm:min-h-[540px] lg:min-h-[640px] xl:min-h-[700px] flex flex-col justify-between">
+    <section className="relative w-auto mx-1.5 sm:mx-3 rounded-[24px] sm:rounded-3xl overflow-hidden bg-[#0F0D0C] text-white shadow-xl my-2 sm:my-3 min-h-[540px] sm:min-h-[600px] lg:min-h-[680px] flex flex-col justify-between">
       
-      {/* CLEAN BACKGROUND VIDEO WITH DUAL-PLAYER CROSSFADE LOOPING */}
+      {/* CLEAN FULL-WIDTH BEDROOM BACKGROUND VIDEO (NO FILTERS OR OVERLAYS) */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        
-        {/* Dual Video Elements for Imperceptible Smooth Crossfade Restart */}
         {!videoError ? (
           <>
             <video
               ref={videoRefA}
+              autoPlay
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               onTimeUpdate={() => handleTimeUpdate('A')}
               onEnded={() => handleEnded('A')}
               onError={() => setVideoError(true)}
-              poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+              poster={posterSrc}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
                 activeVid === 'A' ? 'opacity-100' : 'opacity-0'
               }`}
@@ -137,11 +145,11 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
               ref={videoRefB}
               muted
               playsInline
-              preload="none"
+              preload="auto"
               onTimeUpdate={() => handleTimeUpdate('B')}
               onEnded={() => handleEnded('B')}
               onError={() => setVideoError(true)}
-              poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+              poster={posterSrc}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
                 activeVid === 'B' ? 'opacity-100' : 'opacity-0'
               }`}
@@ -154,45 +162,39 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
             src="https://player.cloudinary.com/embed/?cloud_name=ewsuif8l&public_id=InShot_20260730_100104982_bnxlkw&autoplay=true&muted=true&loop=true&controls=false"
             className="w-full h-full object-cover pointer-events-none scale-150"
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-            title="Mass View Lodge Hero Background Video"
+            title="A Lodge Zambia Hero Background Video"
           />
         )}
       </div>
       
-      {/* TOP HEADER NAVIGATION BAR */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-30 w-full px-1.5 xs:px-3 sm:px-6 pt-2 sm:pt-3 pb-1"
-      >
-        <div className="w-full bg-white/95 backdrop-blur-md rounded-full px-2 xs:px-3.5 sm:px-6 py-1 xs:py-1.5 shadow-xl border border-white/50 flex items-center justify-between gap-1 xs:gap-2 sm:gap-3">
+      {/* TOP WHITE ROUNDED NAVIGATION BAR */}
+      <header className="relative z-30 w-full px-2 sm:px-4 pt-2 sm:pt-3 pb-1">
+        <div className="w-full bg-white rounded-full px-2.5 sm:px-5 py-1 sm:py-1.5 shadow-md flex items-center justify-between gap-2">
           
-          {/* Left: Single Logo */}
-          <motion.div 
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+          {/* Left: Exact Original Uploaded A Lodge Zambia Logo */}
+          <button
+            type="button"
             onClick={() => {
               onSelectNavTab('home');
               setMobileMenuOpen(false);
             }}
-            className="flex items-center shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
-            title="Mass View Lodge - Return to Home"
+            className="flex items-center shrink-0 cursor-pointer bg-transparent border-0 p-0"
+            title="A Lodge Zambia - Return to Home"
           >
-            <Logo size="sm" className="h-6 xs:h-7 sm:h-9" />
-          </motion.div>
+            <Logo size="sm" className="h-11 sm:h-12" />
+          </button>
 
           {/* Desktop Navigation Tabs */}
-          <nav className="hidden lg:flex items-center space-x-1 sm:space-x-1.5 shrink-0">
+          <nav className="hidden lg:flex items-center space-x-1 shrink-0">
             {navItems.map((tab) => {
               const isActive = activeNavTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => onSelectNavTab(tab.id as NavTab)}
-                  className={`px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#18181B] text-white shadow-sm font-black'
+                      ? 'bg-[#18181B] text-white font-extrabold'
                       : 'text-[#475569] hover:text-[#18181B] hover:bg-gray-100'
                   }`}
                 >
@@ -202,26 +204,26 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
             })}
           </nav>
 
-          {/* Right Header Actions: Language Switcher, Book Stay & Hamburger for Mobile */}
-          <div className="flex items-center space-x-1 xs:space-x-1.5 sm:space-x-2 shrink-0">
+          {/* Right Header Actions: EN/NY Switcher, Red Book Button & Hamburger */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageToggle currentLang={lang} onToggle={onToggleLang} />
 
             <button
+              type="button"
               onClick={() => {
                 onOpenBooking(activeRoomTab);
                 setMobileMenuOpen(false);
               }}
-              className="bg-[#EE2B47] hover:bg-[#d4223d] text-white px-2 xs:px-3 sm:px-4 py-1 sm:py-1.5 rounded-full font-extrabold text-[10px] xs:text-xs flex items-center space-x-1 transition-all shadow-md cursor-pointer shrink-0 whitespace-nowrap"
+              className="bg-[#EE2B47] hover:bg-[#d8233e] text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Calendar className="w-3 h-3 xs:w-3.5 xs:h-3.5" />
-              <span className="hidden sm:inline">Book Stay</span>
-              <span className="sm:hidden">Book</span>
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
+              <span>Book</span>
             </button>
 
-            {/* Mobile/Tablet Hamburger Toggle (Hidden on Desktop lg:hidden) */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1 xs:p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-[#18181B] transition-colors cursor-pointer border border-gray-200 shrink-0"
+              className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F1F5F9] hover:bg-gray-200 text-[#18181B] transition-colors cursor-pointer border border-gray-200 flex items-center justify-center shrink-0"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -233,15 +235,15 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
               className="lg:hidden mt-2 bg-[#18181B]/95 backdrop-blur-xl border border-white/20 rounded-2xl p-3.5 sm:p-4 shadow-2xl flex flex-col space-y-2 z-50 text-white"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-1 px-1">
                 <span className="text-[11px] xs:text-xs font-extrabold text-[#EE2B47] uppercase tracking-wider">Navigation Menu</span>
-                <span className="text-[10px] xs:text-[11px] text-gray-300">Mass View Lodge</span>
+                <span className="text-[10px] xs:text-[11px] text-gray-300">A Lodge Zambia</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -254,7 +256,7 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
                         onSelectNavTab(tab.id as NavTab);
                         setMobileMenuOpen(false);
                       }}
-                      className={`flex items-center space-x-2.5 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all text-left cursor-pointer ${
+                      className={`flex items-center space-x-2.5 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-colors text-left cursor-pointer ${
                         isActive
                           ? 'bg-[#EE2B47] text-white shadow-md font-extrabold'
                           : 'text-gray-200 hover:bg-white/10 hover:text-white'
@@ -290,61 +292,41 @@ export const ModusHero: React.FC<ModusHeroProps> = ({
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </header>
 
-      {/* DISPLAY TYPOGRAPHY - BOLDER & LARGER FOR LAPTOPS */}
-      <div className="relative z-20 w-full text-center overflow-hidden py-6 sm:py-8 lg:py-14 select-none flex flex-col items-center justify-center px-3 sm:px-6 my-auto">
-        <div className="w-full max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto p-2 sm:p-6 lg:p-8 flex flex-col items-center">
-          
-          {/* Top Catchy Welcome Greeting */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 25, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[8.5vw] sm:text-[6.5vw] lg:text-[76px] xl:text-[92px] 2xl:text-[104px] font-black tracking-tight leading-none text-white uppercase pointer-events-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] whitespace-nowrap"
-          >
+      {/* CENTERED HERO TYPOGRAPHY & RESERVATION BUTTON */}
+      <div className="relative z-20 w-full text-center flex flex-col items-center justify-center px-4 sm:px-6 py-10 my-auto">
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
+          <h1 className="text-[9.5vw] sm:text-[54px] lg:text-[72px] font-black tracking-tight leading-none text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
             {lang === 'ny' ? 'TUKULANDIRANI' : 'WELCOME TO'}
-          </motion.h1>
+          </h1>
 
-          {/* Brand Display Name in High-Contrast Red */}
-          <motion.h2 
-            initial={{ opacity: 0, y: 25, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[7vw] sm:text-[5.5vw] lg:text-[64px] xl:text-[78px] 2xl:text-[90px] font-black tracking-tight leading-none text-[#FF3B56] uppercase pointer-events-none drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)] mt-1.5 sm:mt-2.5 lg:mt-4 whitespace-nowrap"
-          >
-            MASS VIEW LODGE
-          </motion.h2>
+          <h2 className="text-[8.2vw] sm:text-[48px] lg:text-[64px] font-black tracking-tight leading-[1.08] text-[#FF334B] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] mt-1.5 sm:mt-2">
+            A LODGE ZAMBIA
+          </h2>
 
-          {/* Catchy Subtitle */}
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 sm:mt-4 lg:mt-6 text-xs sm:text-sm lg:text-xl xl:text-2xl font-extrabold tracking-widest text-white uppercase max-w-2xl lg:max-w-5xl mx-auto drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] px-4 py-1"
-          >
-            <span>{lang === 'ny' ? 'Malo Yanu Ochititsa Misonkhano ku Lusaka, Zambia' : 'Lodge & Conference Center • Lusaka, Zambia'}</span>
-          </motion.p>
+          <p className="mt-3 sm:mt-4 text-[13px] sm:text-base lg:text-xl font-extrabold tracking-[0.07em] leading-snug text-white uppercase max-w-[340px] sm:max-w-2xl lg:max-w-4xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]">
+            {lang === 'ny'
+              ? 'MALO YANU ACHINSINSI KU FOXDALE, LUSAKA'
+              : 'YOUR EXECUTIVE SANCTUARY IN FOXDALE, LUSAKA'}
+          </p>
 
-          {/* Action Button */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 sm:mt-6 lg:mt-9"
-          >
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: '0 20px 35px -10px rgba(238,43,71,0.6)' }}
-              whileTap={{ scale: 0.95 }}
+          <div className="mt-7 sm:mt-8">
+            <button
+              type="button"
               onClick={() => onOpenBooking(activeRoomTab)}
-              className="bg-[#EE2B47] hover:bg-[#d4223d] text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-3.5 lg:py-4.5 rounded-full font-extrabold text-xs sm:text-sm lg:text-xl shadow-2xl transition-all cursor-pointer flex items-center space-x-2 border border-white/40 whitespace-nowrap"
+              className="bg-[#F2294B] hover:bg-[#dc2040] text-white px-5 min-[375px]:px-7 sm:px-10 py-3.5 sm:py-4 rounded-full font-bold text-[14px] min-[375px]:text-[15px] sm:text-base lg:text-lg shadow-lg transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>{lang === 'ny' ? 'Sunga Chochitika Yanuyanu (K500 pa usiku)' : 'Reserve Your Stay (From K500/night)'}</span>
-            </motion.button>
-          </motion.div>
-
+              {lang === 'ny'
+                ? 'Sunga Chochitika Yanuyanu (K749 pa usiku)'
+                : 'Reserve Your Stay (K749 per night)'}
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Bottom spacer matching reference vertical balance */}
+      <div className="h-6 sm:h-10 shrink-0" aria-hidden="true" />
 
     </section>
   );

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-xs: 400px;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 2rem;
@@ -8,13 +12,9 @@ html {
 body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   overflow-x: hidden;
-  background-color: #0F0E0D;
+  background-color: #D6E0EA;
   color: #1E1E1E;
   -webkit-overflow-scrolling: touch;
-}
-
-* {
-  scroll-behavior: smooth;
 }
 
 .font-hero {

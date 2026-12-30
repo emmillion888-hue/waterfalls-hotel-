@@ -14,29 +14,35 @@ export const VideoBackground: React.FC<VideoBackgroundProps> = ({
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Retry playing on user interaction if browser policy blocks autoplay
-          const handleUserInteraction = () => {
-            if (videoRef.current) {
-              videoRef.current.play().catch(() => {});
-            }
-            window.removeEventListener('click', handleUserInteraction);
-            window.removeEventListener('touchstart', handleUserInteraction);
-            window.removeEventListener('scroll', handleUserInteraction);
-          };
-          window.addEventListener('click', handleUserInteraction);
-          window.addEventListener('touchstart', handleUserInteraction);
-          window.addEventListener('scroll', handleUserInteraction, { passive: true });
-        });
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const handleUserInteraction = () => {
+      if (videoRef.current) {
+        videoRef.current.play().catch(() => {});
       }
+      window.removeEventListener('click', handleUserInteraction);
+      window.removeEventListener('touchstart', handleUserInteraction);
+      window.removeEventListener('scroll', handleUserInteraction);
+    };
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        window.addEventListener('click', handleUserInteraction);
+        window.addEventListener('touchstart', handleUserInteraction);
+        window.addEventListener('scroll', handleUserInteraction, { passive: true });
+      });
     }
+
+    return () => {
+      window.removeEventListener('click', handleUserInteraction);
+      window.removeEventListener('touchstart', handleUserInteraction);
+      window.removeEventListener('scroll', handleUserInteraction);
+    };
   }, []);
 
   const positionClass = isFixed ? 'fixed inset-0 z-0' : 'absolute inset-0 z-0';
@@ -64,8 +70,7 @@ export const VideoBackground: React.FC<VideoBackgroundProps> = ({
           onError={() => setHasError(true)}
           className="w-full h-full object-cover relative z-0 opacity-95 transition-opacity duration-700"
         >
-          <source src="/InShot_20260729_105924089_ihczsb.mp4" type="video/mp4" />
-          <source src="InShot_20260729_105924089_ihczsb.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/ewsuif8l/video/upload/f_auto,q_auto/InShot_20260730_100104982_bnxlkw.mp4" type="video/mp4" />
         </video>
       )}
 

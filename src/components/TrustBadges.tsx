@@ -1,63 +1,60 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { ShieldCheck, CheckCircle2, Clock, CalendarCheck } from 'lucide-react';
+import { ShieldCheck, CalendarCheck, Clock, CheckCircle2 } from 'lucide-react';
 import { Language } from '../types';
-import { TRANSLATIONS } from '../data/lodgeData';
 
 interface TrustBadgesProps {
   lang: Language;
 }
 
 export const TrustBadges: React.FC<TrustBadgesProps> = ({ lang }) => {
-  const t = TRANSLATIONS[lang];
-
   const badges = [
     {
-      icon: <ShieldCheck className="w-5 h-5 lg:w-6 lg:h-6 text-[#EE2B47]" />,
-      title: t.verifiedProperty,
-      subtitle: 'Thabo Mbeki Rd, Mass Media'
+      icon: <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#EE2B47] stroke-[2]" />,
+      title: lang === 'ny' ? 'Malo Wotsimikizika' : '100% Verified',
+      subtitle: 'Olanimas Quarters'
     },
     {
-      icon: <CalendarCheck className="w-5 h-5 lg:w-6 lg:h-6 text-[#EE2B47]" />,
-      title: t.guaranteedBooking,
-      subtitle: 'Instant receipt & dates reserved'
+      icon: <CalendarCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#EE2B47] stroke-[2]" />,
+      title: lang === 'ny' ? 'Kusunga Tsopano' : 'Instant Reservation',
+      subtitle: lang === 'ny' ? 'Chitsimikizo cha nthawi yomweyo' : 'Instant receipt confirmation'
     },
     {
-      icon: <Clock className="w-5 h-5 lg:w-6 lg:h-6 text-[#EE2B47]" />,
-      title: t.fastResponse,
-      subtitle: 'Host on call & WhatsApp 24/7'
+      icon: <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-[#EE2B47] stroke-[2]" />,
+      title: lang === 'ny' ? 'Kuyankha mwa Mphindi 15' : '15-Min Fast Response',
+      subtitle: lang === 'ny' ? 'Woyang’anira alipo' : 'Host on call'
     },
     {
-      icon: <CheckCircle2 className="w-5 h-5 lg:w-6 lg:h-6 text-[#EE2B47]" />,
-      title: t.freeCancellation,
-      subtitle: 'Full refund up to 24 hours prior'
+      icon: <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#EE2B47] stroke-[2]" />,
+      title: lang === 'ny' ? 'Kufuta Kwaulere' : 'Free Cancellation',
+      subtitle: lang === 'ny'
+        ? 'Kubweza ndalama zonse mpaka nthawi yoyenera yofuta.'
+        : 'Full refund up to the applicable cancellation deadline.'
     }
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-6 lg:my-8">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+    <section className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
         {badges.map((b, idx) => (
-          <motion.div
+          <div
             key={idx}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            className="bg-white/95 backdrop-blur-md border border-gray-100 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex items-start space-x-3 sm:space-x-4 shadow-md"
+            className="bg-white rounded-[20px] p-3 sm:p-5 flex items-start gap-2.5 sm:gap-4 shadow-[0_6px_18px_rgba(15,23,42,0.08)] h-full"
           >
-            <div className="p-2.5 lg:p-3 rounded-xl bg-[#1E1E1E] shrink-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] bg-[#161618] flex items-center justify-center shrink-0">
               {b.icon}
             </div>
-            <div className="overflow-hidden">
-              <h4 className="text-xs sm:text-sm lg:text-base font-bold text-[#1E1E1E] truncate">{b.title}</h4>
-              <p className="text-[11px] sm:text-xs lg:text-sm text-[#64748B] mt-0.5 line-clamp-1">{b.subtitle}</p>
+            <div className="min-w-0 flex-1">
+              <h4 className="text-[13px] sm:text-base font-extrabold text-[#111827] leading-snug break-words">
+                {b.title}
+              </h4>
+              <p className="text-[11px] sm:text-sm text-[#64748B] leading-snug mt-1 break-words">
+                {b.subtitle}
+              </p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

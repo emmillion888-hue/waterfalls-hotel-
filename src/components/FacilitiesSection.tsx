@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, Building2, Zap, Utensils, ArrowRight } from 'lucide-react';
+import { Award, Zap, Wifi, Utensils, ArrowRight } from 'lucide-react';
 
 interface FacilitiesSectionProps {
   onOpenFacilitiesModal?: () => void;
@@ -9,28 +9,28 @@ interface FacilitiesSectionProps {
 export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ onOpenFacilitiesModal }) => {
   const facilityHighlights = [
     {
-      id: 'conference-events',
-      title: 'Conference Halls & Meeting Venues',
-      subtitle: 'Fully equipped spaces for corporate workshops, board meetings, trainings, and seminars',
-      badge: 'Conference & Events',
-      image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80',
-      icon: <Building2 className="w-5 h-5 text-[#EE2B47]" />
+      id: 'power-security',
+      title: '24/7 Solar Back-up Power & Security',
+      subtitle: 'Zero load-shedding interruption, electric fencing & guarded entry 24/7',
+      badge: 'Uninterrupted Comfort',
+      image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652996/Professional_photo_editing_real___202608020800_jyu1p6.jpg',
+      icon: <Zap className="w-5 h-5 text-[#EE2B47]" />
     },
     {
-      id: 'dining-catering',
-      title: 'Restaurant & Event Catering',
-      subtitle: 'On-site dining, tea breaks, buffet catering packages, and custom event menus',
-      badge: 'Dining & Catering',
-      image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      id: 'kitchen-dining',
+      title: 'Private In-Suite Kitchen & Dining',
+      subtitle: 'Fully equipped with microwave, fridge, kettle, cookware & utensils',
+      badge: 'Self-Catering Suite',
+      image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653051/Professional_photo_editing_real___202608020757_pbk2dc.jpg',
       icon: <Utensils className="w-5 h-5 text-[#EE2B47]" />
     },
     {
-      id: 'power-security',
-      title: '24/7 Security, Backup Power & Wi-Fi',
-      subtitle: 'Gated parking with security personnel, backup electricity, and fast wireless internet',
-      badge: 'Safety & Comfort',
-      image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
-      icon: <Zap className="w-5 h-5 text-[#EE2B47]" />
+      id: 'wifi-workspace',
+      title: 'High-Speed Fiber Wi-Fi & Workspaces',
+      subtitle: 'Uncapped fast internet, dedicated desks, air conditioning & daily housekeeping',
+      badge: 'Executive Productivity',
+      image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785652904/Professional_photo_editing_real___202608020808_zc7g2m.jpg',
+      icon: <Wifi className="w-5 h-5 text-[#EE2B47]" />
     }
   ];
 
@@ -47,14 +47,14 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ onOpenFaci
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#1E1E1E] uppercase tracking-widest bg-[#F8FAFC] px-3.5 py-1.5 rounded-full border border-gray-200">
-              <Sparkles className="w-4 h-4 text-[#EE2B47]" />
-              <span>Lodge & Conference Amenities</span>
+              <Award className="w-4 h-4 text-[#EE2B47]" />
+              <span>World-Class Amenities</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1E1E] tracking-tight">
-              Facilities & Venues
+              Facilities & Amenities
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
-              Equipped with modern conference rooms, comfortable guest lodging, event spaces, and dedicated catering on Thabo Mbeki Road.
+              Designed to ensure uninterrupted peace of mind, self-catering independence, and executive comfort throughout your stay.
             </p>
           </div>
 

@@ -15,20 +15,20 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
 
   const faqs = [
     {
-      q: 'Where is Mass View Lodge located?',
-      a: 'Mass View Lodge is situated at Plot 19062, Thabo Mbeki Road, Mass Media Area, Lusaka, Zambia. It is conveniently situated close to major media houses, corporate offices, and central commercial areas.'
+      q: 'What makes A Lodge Zambia unique in Foxdale?',
+      a: 'We combine single-building executive privacy with fully self-contained room suites, private kitchenettes, 24/7 guarded security, and continuous power backup just 3 minutes walk from Foxdale Court Mall.'
     },
     {
-      q: 'What types of conference and event facilities are available?',
-      a: 'We offer versatile conference and meeting rooms suitable for corporate workshops, trainings, seminars, board meetings, and strategy sessions, as well as grounds and venue spaces for social celebrations like birthdays, anniversaries, and private functions.'
+      q: 'What are the check-in and check-out procedures?',
+      a: 'Check-in starts at 14:00 (2:00 PM) and check-out is by 11:00 AM. Flexible timings can be requested through our 24/7 concierge.'
     },
     {
-      q: 'How do I inquire about room rates and conference venue hire?',
-      a: 'You can contact our reception directly via Phone or WhatsApp at +260 777 137 344 or use the booking inquiry form on this website to receive customized packages and current availability.'
+      q: 'Are private airport transfers available?',
+      a: 'Yes, private chauffeured transfers to and from Kenneth Kaunda International Airport (LUN) can be arranged with our concierge team.'
     },
     {
-      q: 'Is there catering available for meetings and events?',
-      a: 'Yes, we provide on-site catering including tea breaks, buffet meals, refreshments, and custom menu options tailored to your conference or event requirements.'
+      q: 'Do rooms include private cooking facilities?',
+      a: 'Every executive room and suite includes a private kitchen equipped with a microwave, fridge, kettle, and cookware.'
     }
   ];
 
@@ -38,8 +38,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         {/* Header */}
         <div className="p-5 sm:p-6 bg-[#1E1E1E] text-white flex items-center justify-between border-b border-gray-200">
           <div>
-            <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Mass Media Area, Lusaka, Zambia</span>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">About Mass View Lodge</h2>
+            <span className="text-xs font-bold text-[#EE2B47] uppercase tracking-widest">Foxdale, Lusaka, Zambia</span>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">About A Lodge Zambia</h2>
           </div>
           <button
             onClick={onClose}
@@ -52,8 +52,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         {/* Modal Navigation Tabs */}
         <div className="flex border-b border-gray-200 bg-[#FAFAFA] px-4 pt-3 gap-2">
           {[
-            { id: 'overview', label: 'Story & Hospitality' },
-            { id: 'pillars', label: 'Lodge & Venue Features' },
+            { id: 'overview', label: 'Story & Vision' },
+            { id: 'pillars', label: 'Hospitality Pillars' },
             { id: 'faqs', label: 'FAQs & Policies' }
           ].map((tab) => (
             <button
@@ -77,14 +77,14 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               <div className="flex items-start space-x-3 bg-[#FAFAFA] border border-gray-200 p-4 rounded-2xl shadow-sm">
                 <ShieldCheck className="w-5 h-5 text-[#EE2B47] shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm lg:text-base text-[#1E1E1E] font-medium italic">
-                  "Mass View Lodge and Conference Center" — Located at Plot 19062, Thabo Mbeki Road in Lusaka's Mass Media Area, offering comfortable accommodation, executive conference venues, and event grounds.
+                  "Lusaka's Home of Comfort" — Nestled in the quiet residential enclave of Foxdale, A Lodge Zambia combines modern architectural elegance with authentic Zambian hospitality.
                 </p>
               </div>
 
               <div>
-                <h3 className="font-bold text-[#1E1E1E] text-base lg:text-lg mb-2">Our Hospitality & Conference Experience</h3>
+                <h3 className="font-bold text-[#1E1E1E] text-base lg:text-lg mb-2">Our Vision & Commitment</h3>
                 <p className="text-[#64748B] text-xs sm:text-sm lg:text-base leading-relaxed">
-                  Mass View Lodge provides a peaceful and professional setting for business travelers, workshop delegates, families, and organizations in Lusaka. Our facilities include comfortable guest rooms, well-appointed meeting halls, dining and catering services, secure parking, and round-the-clock front desk support.
+                  Designed exclusively as a single-building executive lodge, our retreat offers peaceful rooms and executive suites. Every room features air conditioning, sound insulation, high-speed Wi-Fi, smart TV, and plush bedding.
                 </p>
               </div>
 
@@ -109,8 +109,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 <div className="border border-gray-200 p-4 rounded-2xl bg-[#FAFAFA] flex items-start space-x-3">
                   <ShieldCheck className="w-5 h-5 text-[#EE2B47] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-[#1E1E1E] text-sm lg:text-base">Safety & Facilities</h4>
-                    <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">24/7 guarded security perimeter, gated entrance, secure parking, backup electricity, conference halls, and event grounds.</p>
+                    <h4 className="font-bold text-[#1E1E1E] text-sm lg:text-base">Peace & Privacy</h4>
+                    <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">24/7 guarded security perimeter, gated entrance, private parking, and solar power backup.</p>
                   </div>
                 </div>
               </div>
@@ -122,33 +122,33 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               <div className="p-4 bg-[#FAFAFA] border border-gray-200 rounded-2xl space-y-1.5">
                 <div className="flex items-center space-x-2 text-[#EE2B47]">
                   <ShieldCheck className="w-4 h-4" />
-                  <h4 className="font-bold text-xs sm:text-sm text-[#1E1E1E]">24/7 Guarded Security</h4>
+                  <h4 className="font-bold text-xs sm:text-sm text-[#1E1E1E]">Guarded Perimeter</h4>
                 </div>
-                <p className="text-xs sm:text-sm text-[#64748B]">Gated perimeter, round-the-clock security personnel, and secure parking for guests and event attendees.</p>
+                <p className="text-xs sm:text-sm text-[#64748B]">24/7 security personnel, electric fencing, and safe off-street parking.</p>
               </div>
 
               <div className="p-4 bg-[#FAFAFA] border border-gray-200 rounded-2xl space-y-1.5">
                 <div className="flex items-center space-x-2 text-[#EE2B47]">
                   <Utensils className="w-4 h-4" />
-                  <h4 className="font-bold text-xs sm:text-sm text-[#1E1E1E]">Dining & Catering</h4>
+                  <h4 className="font-bold text-xs sm:text-sm text-[#1E1E1E]">Private Kitchens</h4>
                 </div>
-                <p className="text-xs sm:text-sm text-[#64748B]">Full catering service for conference tea breaks, corporate lunches, buffet meals, and private banquet events.</p>
+                <p className="text-xs sm:text-sm text-[#64748B]">Microwave, kettle, fridge, cooktop, and diningware inside every suite.</p>
               </div>
 
               <div className="p-4 bg-[#FAFAFA] border border-gray-200 rounded-2xl space-y-1.5">
                 <div className="flex items-center space-x-2 text-[#1E1E1E]">
                   <Zap className="w-4 h-4 text-[#EE2B47]" />
-                  <h4 className="font-bold text-xs text-[#1E1E1E]">Conference & Event Venues</h4>
+                  <h4 className="font-bold text-xs text-[#1E1E1E]">Solar Power Backup</h4>
                 </div>
-                <p className="text-xs text-[#64748B]">Versatile indoor conference halls and outdoor grounds for celebrations and corporate functions.</p>
+                <p className="text-xs text-[#64748B]">Continuous uninterrupted electricity and high-speed fiber internet.</p>
               </div>
 
               <div className="p-4 bg-[#FAFAFA] border border-gray-200 rounded-2xl space-y-1.5">
                 <div className="flex items-center space-x-2 text-[#25D366]">
                   <Clock className="w-4 h-4" />
-                  <h4 className="font-bold text-xs text-[#1E1E1E]">Daily Housekeeping & Wi-Fi</h4>
+                  <h4 className="font-bold text-xs text-[#1E1E1E]">Daily Housekeeping</h4>
                 </div>
-                <p className="text-xs text-[#64748B]">Immaculate daily housekeeping, backup electricity, and wireless internet connectivity.</p>
+                <p className="text-xs text-[#64748B]">Daily room cleaning, fresh linens, towels, and laundry service upon request.</p>
               </div>
             </div>
           )}
@@ -184,14 +184,14 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
 
         {/* Footer */}
         <div className="p-4 bg-[#FAFAFA] border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-xs text-[#64748B]">Contact & Inquiries: {LODGE_PHONE}</span>
+          <span className="text-xs text-[#64748B]">Contact Concierge: {LODGE_PHONE}</span>
           <a
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#1E1E1E] hover:bg-black text-white px-5 py-2.5 rounded-full text-xs font-extrabold transition-all shadow-md cursor-pointer"
           >
-            Inquire via WhatsApp
+            Connect via WhatsApp
           </a>
         </div>
       </div>

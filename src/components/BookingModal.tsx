@@ -1,10 +1,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   X, Calendar as CalendarIcon, Check, ChevronRight, ChevronLeft,
-  Phone, MessageCircle, Smartphone, Building2,
-  ShieldCheck, Printer, RefreshCw, Send, Users, Copy, AlertCircle, Mail, RotateCcw, Edit3, Landmark, CheckCircle2
+  MessageCircle, Smartphone, Building2,
+  ShieldCheck, Printer, Users, Copy, AlertCircle, Mail, RotateCcw, Edit3, Landmark, CheckCircle2, CreditCard, Banknote
 } from 'lucide-react';
-import { ROOMS_DATA, ADDONS_DATA, WHATSAPP_LINK, WHATSAPP_PHONE, LODGE_PHONE, ADMIN_EMAIL, BANK_DETAILS } from '../data/lodgeData';
+import { ROOMS_DATA, ADDONS_DATA, WHATSAPP_PHONE, ADMIN_EMAIL, BANK_DETAILS } from '../data/lodgeData';
 import { StayPackage, ConfirmedReservation } from '../types';
 
 interface BookingModalProps {
@@ -31,7 +31,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [checkIn, setCheckIn] = useState<string>(todayStr);
   const [checkOut, setCheckOut] = useState<string>(tomorrowStr);
   const [guests, setGuests] = useState<number>(2);
-  const [selectedRoomId, setSelectedRoomId] = useState<string>(preselectedRoomId);
+  const normalizeRoomId = (id?: string) =>
+    id && ROOMS_DATA.some((r) => r.id === id) ? id : ROOMS_DATA[0].id;
+
+  const [selectedRoomId, setSelectedRoomId] = useState<string>(normalizeRoomId(preselectedRoomId));
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   
   // Preferences
@@ -50,10 +53,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   // Confirmation state
   const [confirmation, setConfirmation] = useState<ConfirmedReservation | null>(null);
-  const [resendTriggered, setResendTriggered] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
   const [copiedAccount, setCopiedAccount] = useState(false);
   const [editableMessage, setEditableMessage] = useState<string>('');
+  const [formError, setFormError] = useState<string>('');
+
+  // Keep selected room & modal state in sync when opening for a different room
+  useEffect(() => {
+    if (isOpen) {
+      setSelectedRoomId(normalizeRoomId(preselectedRoomId));
+      setStep(1);
+      setConfirmation(null);
+      setEditableMessage('');
+      setFormError('');
+    }
+  }, [isOpen, preselectedRoomId]);
 
   // Selected Room
   const selectedRoom = ROOMS_DATA.find((r) => r.id === selectedRoomId) || ROOMS_DATA[0];
@@ -87,9 +101,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const remainingBalance = grandTotal - downPaymentRequired;
 
   const handleCopyAccount = () => {
-    navigator.clipboard.writeText(BANK_DETAILS.accountNumber);
+    navigator.clipboard?.writeText(BANK_DETAILS.accountNumber).catch(() => {});
     setCopiedAccount(true);
     setTimeout(() => setCopiedAccount(false), 2500);
+  };
+
+  const handleCheckInChange = (value: string) => {
+    setCheckIn(value);
+    if (value && checkOut && new Date(value) >= new Date(checkOut)) {
+      const next = new Date(value);
+      next.setDate(next.getDate() + 1);
+      setCheckOut(next.toISOString().split('T')[0]);
+    }
   };
 
   const toggleAddOn = (id: string) => {
@@ -102,64 +125,43 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   // Generate WhatsApp formatted pre-made template message
   const generateWhatsAppMessage = (bookingCode?: string) => {
-    const refCode = bookingCode || `MVL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const refCode = bookingCode || `ALZ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const addOnsNames = selectedAddOns.map((id) => ADDONS_DATA.find((a) => a.id === id)?.name).filter(Boolean).join(', ');
 
-    return `*MASS VIEW LODGE - RESERVATION & INQUIRY REQUEST* 🏨
+    return `*A LODGE ZAMBIA - RESERVATION REQUEST*
 Ref Code: ${refCode}
 ----------------------------------
-👤 Guest Name: ${guestName || 'Valued Guest'}
-📱 Guest Phone/WhatsApp: ${guestPhone || 'Not provided'}
-✉️ Guest Email: ${guestEmail || 'Not provided'}
-🛏️ Selected Option: ${selectedRoom.name} (${selectedRoom.pricePerNight})
-📅 Check-In Date: ${checkIn}
-📅 Check-Out Date: ${checkOut} (${nights} ${nights === 1 ? 'Night' : 'Nights'})
-👥 Guests/Attendees: ${guests} ${guests === 1 ? 'Person' : 'People'}
-✨ Add-on Services: ${addOnsNames || 'None'}
-🛏️ Bed / Venue Setup: ${preferences.bedType}
-🏢 Location Preference: ${preferences.floor}
-💤 Pillow Type: ${preferences.pillow}
-📝 Special Requests: ${preferences.specialRequests || 'Standard setup'}
+Guest Name: ${guestName || 'Valued Guest'}
+Guest Phone/WhatsApp: ${guestPhone || 'Not provided'}
+Guest Email: ${guestEmail || 'Not provided'}
+Selected Suite: ${selectedRoom.name} (${preselectedPackage ? `${preselectedPackage.title} - ZMW ${preselectedPackage.pricePerNight.toLocaleString()}/night` : selectedRoom.pricePerNight})
+Check-In Date: ${checkIn}
+Check-Out Date: ${checkOut} (${nights} ${nights === 1 ? 'Night' : 'Nights'})
+Guests: ${guests} ${guests === 1 ? 'Person' : 'People'}
+Add-on Services: ${addOnsNames || 'None'}
+Bed Setup: ${preferences.bedType}
+Floor Preference: ${preferences.floor}
+Pillow Type: ${preferences.pillow}
+Special Requests: ${preferences.specialRequests || 'Standard room setup'}
 ----------------------------------
-💰 Total Amount: ZMW ${grandTotal.toLocaleString()}
-💳 *Required 50% Down Payment:* ZMW ${downPaymentRequired.toLocaleString()}
-💵 Balance Due at Check-In: ZMW ${remainingBalance.toLocaleString()}
-💳 Payment Choice: ${paymentMethod === 'mobile_money' ? 'Airtel / MTN Mobile Money' : paymentMethod === 'card' ? 'Bank Deposit' : 'Pay at Lodge'}
+Total Stay Amount: ZMW ${grandTotal.toLocaleString()}
+*Required 50% Down Payment:* ZMW ${downPaymentRequired.toLocaleString()}
+Balance Due at Check-In: ZMW ${remainingBalance.toLocaleString()}
+Payment Choice: ${paymentMethod === 'mobile_money' ? 'Airtel / MTN Mobile Money' : paymentMethod === 'card' ? 'Eco Bank Transfer' : 'Pay at Lodge'}
 ----------------------------------
-🏦 *DEPOSIT BANK DETAILS:*
+*50% DOWN PAYMENT BANK DEPOSIT DETAILS:*
 Bank: ${BANK_DETAILS.bankName}
 Account Name: ${BANK_DETAILS.accountName}
 Account Number: ${BANK_DETAILS.accountNumber}
 Branch: ${BANK_DETAILS.branch}
 Transfer Ref: ${refCode}
 ----------------------------------
-Please confirm availability and current rate confirmation. Thank you!`;
+Please confirm room availability and payment instructions for the 50% deposit (ZMW ${downPaymentRequired.toLocaleString()}). Thank you!`;
   };
 
-  // Keep editableMessage updated when confirmation is created
-  useEffect(() => {
-    if (confirmation && !editableMessage) {
-      setEditableMessage(generateWhatsAppMessage(confirmation.bookingCode));
-    }
-  }, [confirmation]);
-
-  // Handle Email dispatch
-  const handleSendEmailReservation = (bookingCode?: string) => {
-    const code = bookingCode || (confirmation ? confirmation.bookingCode : `MVL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`);
+  const createOrGetReservation = () => {
+    const code = confirmation?.bookingCode || `ALZ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const message = editableMessage || generateWhatsAppMessage(code);
-    const subject = encodeURIComponent(`New Reservation Booking - Ref ${code} (${guestName || 'Valued Guest'})`);
-    const body = encodeURIComponent(message);
-    window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, '_blank');
-  };
-
-  // Handle WhatsApp launch directly with pre-filled message
-  const handleOpenWhatsAppReservation = () => {
-    const code = confirmation?.bookingCode || `MVL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const message = editableMessage || generateWhatsAppMessage(code);
-    const encoded = encodeURIComponent(message);
-    const whatsappNum = WHATSAPP_PHONE.replace(/[^0-9]/g, '');
-    const link = `https://wa.me/${whatsappNum}?text=${encoded}`;
-
     if (!confirmation) {
       const newReservation: ConfirmedReservation = {
         bookingCode: code,
@@ -169,9 +171,9 @@ Please confirm availability and current rate confirmation. Thank you!`;
         roomId: selectedRoom.id,
         selectedAddOns,
         preferences,
-        guestName: guestName || 'Valued Guest',
-        guestEmail: guestEmail || 'guest@massviewlodge.com',
-        guestPhone: guestPhone || WHATSAPP_PHONE,
+        guestName: guestName.trim() || 'Valued Guest',
+        guestEmail: guestEmail.trim(),
+        guestPhone: guestPhone.trim(),
         paymentMethod,
         totalNights: nights,
         roomPriceTotal: baseRoomPriceTotal,
@@ -183,31 +185,49 @@ Please confirm availability and current rate confirmation. Thank you!`;
       setEditableMessage(message);
       setStep(5);
     }
+    return { code, message };
+  };
 
-    // Open WhatsApp directly with pre-filled text
-    window.open(link, '_blank');
+  // Handle Email dispatch to Najib.dahhan333@outlook.com
+  const handleSendEmailReservation = (bookingCode?: string) => {
+    if (!confirmation && (!guestName.trim() || !guestPhone.trim())) {
+      setFormError('Please enter your full name and phone/WhatsApp number before sending.');
+      return;
+    }
+    setFormError('');
+    const { code, message } = bookingCode && editableMessage
+      ? { code: bookingCode, message: editableMessage }
+      : createOrGetReservation();
+    const subject = encodeURIComponent(`New Reservation Booking - Ref ${code} (${guestName.trim() || confirmation?.guestName || 'Valued Guest'})`);
+    const body = encodeURIComponent(message);
+    window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  // Handle WhatsApp launch directly with pre-filled message
+  const handleOpenWhatsAppReservation = () => {
+    if (!confirmation && (!guestName.trim() || !guestPhone.trim())) {
+      setFormError('Please enter your full name and phone/WhatsApp number before sending.');
+      return;
+    }
+    setFormError('');
+    const { message } = createOrGetReservation();
+    const encoded = encodeURIComponent(message);
+    const whatsappNum = WHATSAPP_PHONE.replace(/[^0-9]/g, '');
+    const link = `https://wa.me/${whatsappNum}?text=${encoded}`;
+    window.open(link, '_blank', 'noopener,noreferrer');
   };
 
   const handleConfirmBooking = (e: React.FormEvent) => {
     e.preventDefault();
-    const code = confirmation?.bookingCode || `MVL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const msg = generateWhatsAppMessage(code);
-    setEditableMessage(msg);
     handleOpenWhatsAppReservation();
   };
 
   const handleCopyReservationText = () => {
     const text = editableMessage || (confirmation ? generateWhatsAppMessage(confirmation.bookingCode) : '');
-    navigator.clipboard.writeText(text);
+    if (!text) return;
+    navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedText(true);
     setTimeout(() => setCopiedText(false), 2500);
-  };
-
-  const handleResendConfirmation = () => {
-    setResendTriggered(true);
-    setTimeout(() => {
-      setResendTriggered(false);
-    }, 3000);
   };
 
   if (!isOpen) return null;
@@ -224,7 +244,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
             </div>
             <div>
               <span className="text-[10px] sm:text-xs font-extrabold text-[#EE2B47] uppercase tracking-widest block">
-                Mass View Lodge • Lusaka, Zambia
+                A Lodge Zambia • Foxdale, Lusaka
               </span>
               <h2 className="text-base sm:text-lg lg:text-xl font-bold text-white">
                 {step === 5 ? 'Reservation Confirmed & WhatsApp Dispatch' : 'Reservation & 50% Down Payment System'}
@@ -290,7 +310,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
                     type="date"
                     min={todayStr}
                     value={checkIn}
-                    onChange={(e) => setCheckIn(e.target.value)}
+                    onChange={(e) => handleCheckInChange(e.target.value)}
                     className="w-full bg-white border border-gray-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#1E1E1E] focus:ring-2 focus:ring-[#1E1E1E] focus:outline-none"
                   />
                 </div>
@@ -358,7 +378,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-bold text-[#1E1E1E]">2. Select Accommodation</h3>
-                <p className="text-xs text-[#64748B] mt-0.5">Select your preferred room at Mass View Lodge, Lusaka.</p>
+                <p className="text-xs text-[#64748B] mt-0.5">Select your preferred room in Foxdale, Lusaka. Rate: K749 / night.</p>
               </div>
 
               {preselectedPackage && (
@@ -388,9 +408,6 @@ Please confirm availability and current rate confirmation. Thank you!`;
                       <div>
                         <div className="flex items-center space-x-2">
                           <h4 className="font-bold text-[#1E1E1E] text-sm">{room.name}</h4>
-                          {room.numericPrice === 699 && (
-                            <span className="bg-[#EE2B47] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">POPULAR RATE</span>
-                          )}
                         </div>
                         <p className="text-xs text-[#64748B] line-clamp-1">{room.tagline}</p>
                         <span className="text-[11px] text-[#1E1E1E] font-semibold">{room.size} • {room.capacity} • {room.bedType}</span>
@@ -583,8 +600,8 @@ Please confirm availability and current rate confirmation. Thank you!`;
                     }`}
                   >
                     <Building2 className="w-5 h-5 text-[#EE2B47]" />
-                    <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]">Bank Deposit</span>
-                    <span className="text-[10px] sm:text-xs text-[#64748B]">Direct FNB Account</span>
+                    <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]">Eco Bank Transfer</span>
+                    <span className="text-[10px] sm:text-xs text-[#64748B]">Direct Bank Account</span>
                   </div>
 
                   <div
@@ -596,7 +613,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
                     }`}
                   >
                     <ShieldCheck className="w-5 h-5 text-[#EE2B47]" />
-                    <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]">Pay at Hotel</span>
+                    <span className="text-xs sm:text-sm font-bold text-[#1E1E1E]">Pay at Lodge</span>
                     <span className="text-[10px] sm:text-xs text-[#64748B]">Subject to Availability</span>
                   </div>
                 </div>
@@ -610,7 +627,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
                       <Landmark className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-[#EE2B47] uppercase tracking-wider block">Official Hotel Deposit Account</span>
+                      <span className="text-[10px] font-bold text-[#EE2B47] uppercase tracking-wider block">Official Lodge Deposit Account</span>
                       <h4 className="text-xs sm:text-sm font-bold text-white">50% Down Payment Bank Details</h4>
                     </div>
                   </div>
@@ -675,11 +692,17 @@ Please confirm availability and current rate confirmation. Thank you!`;
                 {/* Clear Down Payment Breakdown Box */}
                 <div className="bg-white/10 p-3.5 rounded-xl border border-white/15 space-y-1.5 text-xs sm:text-sm">
                   <div className="flex justify-between items-center text-[#EE2B47] font-bold">
-                    <span>💳 Required 50% Down Payment:</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <CreditCard className="w-4 h-4 shrink-0" />
+                      <span>Required 50% Down Payment:</span>
+                    </span>
                     <span className="text-sm sm:text-base font-extrabold">ZMW {downPaymentRequired.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between items-center text-gray-300 text-[11px] sm:text-xs">
-                    <span>💵 Balance Payable at Check-In:</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Banknote className="w-3.5 h-3.5 shrink-0" />
+                      <span>Balance Payable at Check-In:</span>
+                    </span>
                     <span>ZMW {remainingBalance.toLocaleString()}</span>
                   </div>
                 </div>
@@ -687,6 +710,13 @@ Please confirm availability and current rate confirmation. Thank you!`;
 
               {/* Primary WhatsApp & Email Booking Dispatch Actions */}
               <div className="space-y-3 pt-2">
+                {formError && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-[#EE2B47] flex items-center space-x-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{formError}</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold text-sm py-4 rounded-full transition-all shadow-xl flex items-center justify-center space-x-2 cursor-pointer group"
@@ -697,10 +727,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
 
                 <button
                   type="button"
-                  onClick={() => {
-                    handleConfirmBooking({ preventDefault: () => {} } as React.FormEvent);
-                    handleSendEmailReservation();
-                  }}
+                  onClick={() => handleSendEmailReservation()}
                   className="w-full bg-[#EE2B47] hover:bg-[#d4223d] text-white font-extrabold text-xs py-3 rounded-full transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
@@ -708,7 +735,7 @@ Please confirm availability and current rate confirmation. Thank you!`;
                 </button>
 
                 <p className="text-[11px] text-center text-[#64748B]">
-                  Your reservation will be formatted and sent directly to both WhatsApp and concierge email <strong>{ADMIN_EMAIL}</strong>.
+                  Your reservation will be formatted and prepared with a single reference code for WhatsApp or concierge email <strong>{ADMIN_EMAIL}</strong>.
                 </p>
               </div>
             </form>

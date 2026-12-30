@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { BedDouble, Users, Maximize, ArrowRight, Eye, Video, Calendar, Sparkles } from 'lucide-react';
+import { BedDouble, ArrowRight, Eye, Video, Calendar, CheckCircle2 } from 'lucide-react';
 import { ROOMS_DATA } from '../data/lodgeData';
 import { Room } from '../types';
 
@@ -15,8 +15,6 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
   onOpenBooking,
   onOpenVideoTour,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-
   // Find room object by ID
   const getRoom = (id: string): Room => {
     return ROOMS_DATA.find((r) => r.id === id) || ROOMS_DATA[0];
@@ -29,7 +27,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       roomId: 'executive',
       title: 'Luxury Suite',
       subtitle: 'Expansive private living lounge & super king bedroom',
-      price: 'K1,450',
+      price: 'K749',
       image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785460292/InShot_20260729_143030202_idjh84.jpg',
       spanClass: 'col-span-12 lg:col-span-8',
       heightClass: 'h-[360px] sm:h-[440px] lg:h-[480px]',
@@ -41,7 +39,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       roomId: 'signature',
       title: 'Garden View Room',
       subtitle: 'Tailored for quiet rest, focus & executive comfort',
-      price: 'K950',
+      price: 'K749',
       image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785464032/watermark-removed-1785463420352_x0mdq3.png',
       spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
       heightClass: 'h-[360px] sm:h-[440px] lg:h-[480px]',
@@ -53,7 +51,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       roomId: 'deluxe',
       title: 'King Suite',
       subtitle: 'Modern comfort with high-end furnishings & hot shower',
-      price: 'K850',
+      price: 'K749',
       image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785461975/file_000000000aec820aba6c75774c2985a9_cssoap.png',
       spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
       heightClass: 'h-[320px] sm:h-[380px]',
@@ -65,7 +63,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       roomId: 'executive',
       title: 'Living Lounge',
       subtitle: 'Separate sofa area for relaxation and hosting',
-      price: 'K1,450',
+      price: 'K749',
       image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785460100/file_0000000013ec81f498452113d200c041_em7jth.png',
       spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
       heightClass: 'h-[320px] sm:h-[380px]',
@@ -77,7 +75,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       roomId: 'signature',
       title: 'Executive Workspace Room',
       subtitle: 'Handcrafted wooden desk & quiet workspace',
-      price: 'K950',
+      price: 'K749',
       image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785464018/watermark-removed-1785463264026_ooswvx.png',
       spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
       heightClass: 'h-[320px] sm:h-[380px]',
@@ -89,7 +87,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       roomId: 'deluxe',
       title: 'Private Bedroom Suite',
       subtitle: 'Air conditioning, TV, mini-fridge & daily housekeeping',
-      price: 'K850',
+      price: 'K749',
       image: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785462100/file_00000000c0ac820a84944ded99cc62d4_wtdgqa.png',
       spanClass: 'col-span-12',
       heightClass: 'h-[280px] sm:h-[340px]',
@@ -114,14 +112,14 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               Rooms & Accommodation
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
-              Editorial gallery featuring our rooms and suites in Lusaka, Zambia — starting from K850 per night.
+              Noir editorial gallery featuring our rooms in Foxdale, Lusaka — K749 per night.
             </p>
           </div>
 
           {/* Single Unified Rate Label */}
           <div className="shrink-0 bg-[#18181B] text-white px-5 py-2.5 rounded-full shadow-md flex items-center space-x-2 border border-gray-800">
-            <span className="text-xs uppercase font-extrabold tracking-widest text-gray-300">From:</span>
-            <span className="text-base sm:text-lg font-black text-white">K850</span>
+            <span className="text-xs uppercase font-extrabold tracking-widest text-gray-300">Rate:</span>
+            <span className="text-base sm:text-lg font-black text-white">K749</span>
             <span className="text-xs font-normal text-gray-300">/ night</span>
           </div>
         </div>
@@ -234,7 +232,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
         {/* Minimal Editorial Footer Note */}
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-[#64748B] font-medium gap-3">
           <div className="flex items-center space-x-2">
-            <Sparkles className="w-4 h-4 text-[#EE2B47]" />
+            <CheckCircle2 className="w-4 h-4 text-[#EE2B47] shrink-0" />
             <span>All rooms include private bathroom, hot shower, air conditioning, TV & Wi-Fi.</span>
           </div>
 

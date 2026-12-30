@@ -1,6 +1,6 @@
 {
-  "name": "Mass View Lodge",
-  "description": "Mass View Lodge and Conference Center in Lusaka, Zambia offering comfortable accommodation, conference & event spaces, meetings, workshops, and dining at Plot 19062, Thabo Mbeki Road, Mass Media Area, Lusaka.",
+  "name": "A Lodge Zambia",
+  "description": "Luxury boutique lodge website in Lusaka, Zambia featuring video hero background and room showcase.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

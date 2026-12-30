@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Camera, X, Maximize2, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Camera, X, Maximize2, Images, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const ABOUT_GALLERY_IMAGES = [
   {
     id: 1,
     url: 'https://res.cloudinary.com/ewsuif8l/image/upload/v1785653175/Professional_photo_editing_real___202608020729_qprijf.jpg',
     title: 'Sanctuary Exterior & Courtyard',
-    caption: 'Quiet manicured grounds in Lusaka, Zambia',
+    caption: 'Quiet residential grounds in Foxdale, Lusaka',
     category: 'Architecture'
   },
   {
@@ -81,6 +81,21 @@ export const AboutGallerySection: React.FC = () => {
     setSelectedIdx((selectedIdx - 1 + ABOUT_GALLERY_IMAGES.length) % ABOUT_GALLERY_IMAGES.length);
   };
 
+  useEffect(() => {
+    if (selectedIdx === null) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedIdx(null);
+      if (e.key === 'ArrowRight') {
+        setSelectedIdx((prev) => (prev === null ? null : (prev + 1) % ABOUT_GALLERY_IMAGES.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setSelectedIdx((prev) => (prev === null ? null : (prev - 1 + ABOUT_GALLERY_IMAGES.length) % ABOUT_GALLERY_IMAGES.length));
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [selectedIdx]);
+
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-8 sm:my-12" id="about-gallery">
       <motion.div
@@ -101,12 +116,12 @@ export const AboutGallerySection: React.FC = () => {
               About & Property Gallery
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[#64748B] font-medium leading-relaxed">
-              Explore the comfortable rooms, conference halls, meeting facilities, and welcoming hospitality of Mass View Lodge in Lusaka, Zambia.
+              Explore the quiet elegance, executive interiors, and serene surroundings of A Lodge Zambia in Foxdale, Lusaka.
             </p>
           </div>
 
           <div className="shrink-0 flex items-center space-x-2 text-xs text-[#64748B] font-bold">
-            <Sparkles className="w-4 h-4 text-[#EE2B47]" />
+            <Images className="w-4 h-4 text-[#EE2B47]" />
             <span>9 Editorial Views</span>
           </div>
         </div>
@@ -129,7 +144,10 @@ export const AboutGallerySection: React.FC = () => {
                 alt={img.title}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80';
+                }}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity group-hover:opacity-95" />
 
@@ -175,6 +193,7 @@ export const AboutGallerySection: React.FC = () => {
               {/* Close button */}
               <button
                 onClick={() => setSelectedIdx(null)}
+                aria-label="Close lightbox"
                 className="absolute -top-12 right-0 bg-white/10 hover:bg-white/20 text-white p-2.5 rounded-full transition-all cursor-pointer z-50"
               >
                 <X className="w-6 h-6" />
@@ -183,6 +202,7 @@ export const AboutGallerySection: React.FC = () => {
               {/* Prev button */}
               <button
                 onClick={handlePrev}
+                aria-label="Previous image"
                 className="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all cursor-pointer z-50"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -191,6 +211,7 @@ export const AboutGallerySection: React.FC = () => {
               {/* Next button */}
               <button
                 onClick={handleNext}
+                aria-label="Next image"
                 className="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all cursor-pointer z-50"
               >
                 <ChevronRight className="w-6 h-6" />

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
-import { WHATSAPP_LINK, LODGE_PHONE, WHATSAPP_PHONE } from '../data/lodgeData';
+import { ArrowUp, MessageCircle } from 'lucide-react';
+import { WHATSAPP_LINK } from '../data/lodgeData';
 
 export const FloatingConcierge: React.FC = () => {
   const [showButton, setShowButton] = useState(false);
@@ -47,7 +47,7 @@ export const FloatingConcierge: React.FC = () => {
             
             {/* Tooltip on hover */}
             <span className="absolute right-14 bg-[#1E1E1E] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg border border-white/10 pointer-events-none">
-              Chat on WhatsApp ({WHATSAPP_PHONE})
+              Chat on WhatsApp (+961 71 571 735)
             </span>
           </motion.a>
 
